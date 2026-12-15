@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematyka, klasa 4: działania pisemne – sprawdzian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFCF7; --grid:#D9EBD7; --card:#FFFFFF; --text:#1C2333; --muted:#55607A;
+  --ink:#1D3A8F; --line:#B9C3DA; --soft:#EEF2FA;
+  --pink:rgba(255,79,176,.40); --orange:rgba(255,122,61,.42); --cyan:rgba(44,197,218,.42);
+  --good:#0B7A54; --bad:#C8321A; --pen:#D62828;
+  --hand:'Caveat','Comic Sans MS',cursive;
+  --body:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111A2C; --grid:#1B2840; --card:#172238; --text:#E8EDF7; --muted:#A3AFC8;
+    --ink:#A9BEFF; --line:#34446A; --soft:#1D2A44;
+    --pink:rgba(255,79,176,.36); --orange:rgba(255,122,61,.36); --cyan:rgba(44,197,218,.33);
+    --good:#4FD9A3; --bad:#FF7A61; --pen:#FF6B6B;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111A2C; --grid:#1B2840; --card:#172238; --text:#E8EDF7; --muted:#A3AFC8;
+  --ink:#A9BEFF; --line:#34446A; --soft:#1D2A44;
+  --pink:rgba(255,79,176,.36); --orange:rgba(255,122,61,.36); --cyan:rgba(44,197,218,.33);
+  --good:#4FD9A3; --bad:#FF7A61; --pen:#FF6B6B;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:var(--body);color:var(--text);font-size:17px;line-height:1.55;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+.app{max-width:920px;margin:0 auto;padding:18px 14px 70px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{font-family:var(--hand);font-weight:700;font-size:clamp(2.2rem,6.5vw,3.2rem);line-height:1;margin:0;color:var(--ink)}
+h1 span{background:linear-gradient(transparent 38%,var(--orange) 38% 88%,transparent 88%);padding:0 .15em}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;cursor:pointer;font-weight:500;font-size:.95rem}
+nav button[aria-current="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;margin-bottom:16px}
+.panel h2{font-family:var(--hand);font-size:2.2rem;line-height:1.05;margin:0 0 8px;color:var(--ink)}
+.panel h3{font-family:var(--hand);font-size:1.65rem;margin:18px 0 4px}
+.muted{color:var(--muted)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:5px 12px;font-size:.9rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hl-o{background:linear-gradient(transparent 40%,var(--orange) 40% 90%,transparent 90%)}
+.hl-p{background:linear-gradient(transparent 40%,var(--pink) 40% 90%,transparent 90%)}
+.hl-c{background:linear-gradient(transparent 40%,var(--cyan) 40% 90%,transparent 90%)}
+
+/* ---------- PLAN ---------- */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.day{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.day .dn{font-family:var(--hand);font-size:1.9rem;line-height:1;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+.day .done{font-family:var(--hand);font-size:1.6rem;color:var(--pen)}
+.day .what{font-size:.95rem}
+.day .row{margin-top:auto}
+.tl{font-size:.9rem;color:var(--muted)}
+.link{display:inline;border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit;text-align:left}
+.weak{margin-top:6px}
+.weak li{margin:2px 0}
+
+/* ---------- POWTÓRKA ---------- */
+.learn{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.toc{display:flex;flex-direction:column;gap:3px;position:sticky;top:calc(10px + env(safe-area-inset-top,0px))}
+.toc button{text-align:left;border:0;background:transparent;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:.93rem;color:var(--text)}
+.toc button[aria-current="true"]{background:var(--card);box-shadow:inset 3px 0 0 var(--ink);font-weight:600}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding:20px 22px 24px;box-shadow:inset 34px 0 0 -32px var(--pen)}
+.sheet h2{font-family:var(--hand);font-size:2.2rem;line-height:1.1;margin:0 0 6px;color:var(--ink)}
+.sheet h3{font-family:var(--hand);font-size:1.6rem;margin:18px 0 4px}
+.sheet p,.sheet li{max-width:66ch}
+.sheet .src{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.ex{font-family:var(--hand);font-size:1.55rem;line-height:1.35;color:var(--ink);margin:6px 0;padding-left:12px;border-left:3px solid var(--line)}
+.trap{border:2px solid var(--pen);border-radius:10px;padding:10px 14px;margin:14px 0}
+.trap b:first-child{color:var(--pen)}
+.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}
+.key .k{font-family:var(--hand);font-size:1.5rem;line-height:1.2;color:var(--ink)}
+.sq{border-collapse:collapse;margin:6px 0;font-variant-numeric:tabular-nums}
+.sq td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+
+/* bar model */
+.bars{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.bars .ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px}
+.bars label{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.bars input[type=range]{accent-color:var(--ink);width:120px}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:6px 0}
+.bar .lab{font-size:.9rem}
+.bar .track{display:flex;gap:2px;min-height:30px}
+.seg{border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center;font-size:.8rem;font-weight:600;min-width:0;overflow:hidden}
+.seg.base{background:var(--cyan)}
+.seg.add{background:var(--orange)}
+.bar .res{grid-column:2;font-family:var(--hand);font-size:1.4rem;color:var(--ink);line-height:1}
+/* dots */
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.grp{display:flex;gap:4px;padding:5px;border:2px dashed var(--ink);border-radius:10px}
+.grp.left{border-color:var(--pen)}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.grp.left .dot{background:var(--pen)}
+
+/* ---------- ZADANIA ---------- */
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.thead{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.tnum{flex:none;width:2.1em;height:2.1em;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--hand);font-weight:700;font-size:1.35rem;color:var(--ink)}
+.tins{font-weight:500;padding-top:6px}
+.tpts{margin-left:auto;color:var(--muted);font-size:.85rem;padding-top:8px;white-space:nowrap}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px}
+.items.wide{grid-template-columns:1fr}
+.items.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.it{display:flex;gap:8px;align-items:baseline;line-height:2.1}
+.it .lt{color:var(--muted);flex:none}
+.it .tx{flex:1}
+input.blank{width:4.4em;padding:3px 6px;font-size:1.05rem;border:2px solid var(--line);border-radius:7px;background:var(--paper);text-align:center;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+sup input.blank{width:2.6em;font-size:.85rem;padding:1px 3px}
+input.blank.ok{border-color:var(--good);background:var(--cyan)}
+input.blank.no{border-color:var(--bad);background:var(--orange)}
+.copts{display:grid;gap:6px;margin-top:6px}
+.copt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;cursor:pointer;width:100%}
+.copt .box{flex:none;width:20px;height:20px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.copt.sel{border-color:var(--ink);background:var(--pink)}
+.copt.sel .box{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.copt.ok{border-color:var(--good);background:var(--cyan)}
+.copt.no{border-color:var(--bad);background:var(--orange)}
+.copt:disabled{cursor:default}
+.topbar{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.topbar .clock{font-weight:600}
+.topbar .clock.warn{color:var(--pen)}
+
+/* ---------- TRENING ---------- */
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tbtn{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer}
+.tbtn:hover{border-color:var(--ink)}
+.acc{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.acc i{display:block;height:100%;background:var(--ink)}
+.tbtn small{color:var(--muted)}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.progress i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.qtext{font-size:1.2rem;line-height:1.9;margin:6px 0 4px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px solid}
+.fb.ok{border-color:var(--good)}.fb.half{border-color:var(--ink)}.fb.no{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:3px}
+.steps{font-family:var(--hand);font-size:1.4rem;line-height:1.35;color:var(--ink);margin-top:4px}
+
+/* ---------- WYNIKI ---------- */
+.result-top{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.grade{position:relative;width:140px;height:140px;flex:none}
+.grade svg{position:absolute;inset:0;width:100%;height:100%}
+.grade .digit{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand);font-weight:700;font-size:5.6rem;line-height:1;color:var(--pen)}
+.grade path{fill:none;stroke:var(--pen);stroke-width:4;stroke-linecap:round;stroke-dasharray:620;stroke-dashoffset:620;animation:draw 1s .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gname{font-family:var(--hand);font-size:2.3rem;line-height:1;color:var(--ink);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem}
+.chip.bad{border-color:var(--bad)}
+.review{list-style:none;padding:0;margin:18px 0 0}
+.review li{border-top:1px solid var(--line);padding:12px 0}
+.review .mk{font-weight:700;margin-right:6px}
+.review .mk.ok{color:var(--good)}.review .mk.no{color:var(--bad)}.review .mk.half{color:var(--ink)}
+.review .row2{font-size:.95rem;margin-top:2px}
+table.hist{border-collapse:collapse;width:100%;font-size:.93rem}
+table.hist td,table.hist th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.hist .g{font-family:var(--hand);font-size:1.6rem;color:var(--pen);line-height:1}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--muted)}
+.scale td{padding:3px 10px 3px 0}
+.scale input{width:4.2em;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+
+.pre{margin:4px 0 8px}
+.learn>*{min-width:0}
+svg.axis{width:100%;max-width:640px;height:auto;display:block}
+svg.axis line,svg.axis polyline{stroke:var(--text);stroke-width:2;fill:none}
+svg.axis .lb{font:600 20px var(--body);fill:var(--text);text-anchor:middle}
+svg.axis .pt{fill:var(--pen)}
+svg.axis .pl{font:700 22px var(--body);fill:var(--pen);text-anchor:middle}
+.sgn{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
+.sg{width:2.4em;height:2.1em;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-weight:700;font-size:1.05rem;cursor:pointer;color:var(--ink)}
+.sg.sel{border-color:var(--ink);background:var(--pink)}
+.sg.ok{border-color:var(--good);background:var(--cyan)}
+.sg.no{border-color:var(--bad);background:var(--orange)}
+.sg:disabled{cursor:default}
+.corr{color:var(--good);font-weight:600}
+table.pv{border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:6px}
+table.pv th,table.pv td{border:1px solid var(--line);padding:3px 8px;text-align:center;min-width:2em}
+table.pv th{font-size:.8rem;font-weight:600}
+table.pv td{font-family:var(--hand);font-size:1.8rem;color:var(--ink);line-height:1.1;height:1.5em}
+table.pv .g1{background:var(--soft)}
+.chip-s{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;cursor:pointer}
+.chip-s.on{border-color:var(--ink);background:var(--pink)}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 4px}
+.ladder .u{font-family:var(--hand);font-size:1.8rem;line-height:1;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:4px 12px;background:var(--card)}
+.ladder .ar{display:flex;flex-direction:column;align-items:center;font-size:.8rem;color:var(--muted);min-width:3.6em;line-height:1.15}
+.ladder .ar i{font-style:normal;white-space:nowrap}
+.rule{display:grid;gap:4px;margin:6px 0 10px;font-size:.95rem}
+.uwt{border-collapse:collapse;margin-top:4px}
+.uwt td{padding:3px 12px 3px 0;font-variant-numeric:tabular-nums}
+.uwt tr.cur td:first-child{background:var(--pink)}
+.bars select{font:inherit;padding:4px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.zesz{margin-top:14px}
+.ztab{overflow-x:auto}
+.ztab table{border-collapse:collapse;width:100%;font-size:.93rem;margin:6px 0}
+.ztab th,.ztab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ztab td:first-child{white-space:nowrap;color:var(--muted)}
+.colw{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre;line-height:1.25;font-size:1.15rem;color:var(--ink);font-style:normal}
+.colw>span{display:block}
+.colw .cr{border-top:2px solid var(--ink);margin-top:2px;padding-top:2px}
+.rwout .steps,.cwout{margin-top:6px}
+.keyd{margin-top:14px}
+.keyd summary{cursor:pointer;font-weight:600}
+.keyd h3{margin:14px 0 4px}
+.colbox{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+table.colq{border-collapse:collapse;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:1.35rem;color:var(--ink);margin:4px 0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:2.1rem 2.1rem}
+table.colq td{width:2.1rem;height:2.1rem;text-align:center;padding:0;line-height:1}
+table.colq td.op{font-weight:700}
+table.colq tr.cres td{border-top:3px solid var(--ink)}
+table.colq input{width:1.8rem;height:1.9rem;text-align:center;font:inherit;font-weight:700;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:0}
+table.colq input:focus{outline:none;border-color:var(--ink);background:var(--pink)}
+table.colq tr.ccar input{width:1.6rem;height:1.25rem;font-size:.75rem;border:1px dashed var(--line);background:transparent;color:var(--pen)}
+table.colq.ok tr.cres input{border-color:var(--good);background:var(--cyan)}
+table.colq.no tr.cres input{border-color:var(--bad);background:var(--orange)}
+table.mt{width:auto}table.mt td,table.mt th{padding:3px 10px}table.mt td:first-child{color:var(--text)}
+.pre{margin-bottom:6px}
+.chint{font-size:.8rem;color:var(--muted);padding-bottom:6px}
+.steps .colw{font-size:1.05rem}
+.ex .colw{margin:0 28px 8px 0;vertical-align:top}
+@media (max-width:720px){
+  .learn{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .toc button{white-space:nowrap}
+  .panel,.sheet{padding:16px 14px 20px}
+  .bar{grid-template-columns:1fr}
+  .bar .res{grid-column:1}
+  .items{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.grade path{animation:none;stroke-dashoffset:0}.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1><span>Matematyka, klasa 4</span></h1>
+      <p class="sub">Działania pisemne (podręcznik s. 98–121): dodawanie, odejmowanie, mnożenie, dzielenie i zadania tekstowe – 7 dni do sprawdzianu</p>
+    </div>
+    <nav id="nav">
+      <button data-v="plan">Plan</button>
+      <button data-v="learn">Powtórka</button>
+      <button data-v="train">Trening</button>
+      <button data-v="test">Sprawdzian</button>
+      <button data-v="results">Wyniki</button>
+    </nav>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ================= POMOCNICZE ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const fmt=n=>typeof n==='number'&&n>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pts=n=>String(Math.round(n*10)/10).replace('.',',');
+function store(k,v){try{if(v===undefined){const r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+const B='[]';
+
+/* ================= TEMATY ================= */
+const TOPICS=[
+ {id:'dod',name:'Dodawanie pisemne',src:'podręcznik s. 98–101'},
+ {id:'odj',name:'Odejmowanie pisemne',src:'podręcznik s. 102–104'},
+ {id:'zera',name:'Odejmowanie, gdy są zera',src:'podręcznik s. 104 (ćwiczenie C, przykłady)'},
+ {id:'spr',name:'Sprawdzanie wyniku i brakujące liczby',src:'podręcznik s. 104–105, zad. 1 i 6'},
+ {id:'slowa',name:'Liczby słowami i sprytne liczenie',src:'podręcznik s. 99, 100–101, 104'},
+ {id:'tekst',name:'Zadania tekstowe: dodawanie i odejmowanie',src:'podręcznik s. 98–106'},
+ {id:'mn1',name:'Mnożenie przez liczby jednocyfrowe',src:'podręcznik s. 107–108'},
+ {id:'mz',name:'Mnożenie przez liczby z zerami na końcu',src:'podręcznik s. 109–110'},
+ {id:'mw',name:'Mnożenie przez liczby wielocyfrowe',src:'podręcznik s. 110–113'},
+ {id:'dz',name:'Dzielenie pisemne przez liczby jednocyfrowe',src:'podręcznik s. 114–117'},
+ {id:'zad',name:'Zadania tekstowe: wszystkie działania',src:'podręcznik s. 117–120'},
+ {id:'szostka',name:'Zadania na szóstkę',src:'„super zagadki” i trudniejsze zadania z s. 98–120'},
+];
+const tname=id=>TOPICS.find(t=>t.id===id).name;
+const SG='[?]',LT='&lt;',GT='&gt;';
+const sgH=s=>s==='<'?LT:GT;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ================= SŁUPKI ================= */
+const RZ=['jedności','dziesiątki','setki','tysiące','dziesiątki tysięcy','setki tysięcy','miliony'];
+const dig=(n,i)=>Math.floor(n/10**i)%10;
+const len=n=>String(n).length;
+function column(nums,op,res){const w=Math.max(...nums.map(x=>String(x).length),String(res).length)+1;
+  const lines=nums.map((x,i)=>(i===nums.length-1?op:' ')+String(x).padStart(w-1,' '));
+  return `<span class="colw"><span>${lines.join('\n')}</span><span class="cr">${String(res).padStart(w,' ')}</span></span>`}
+function carriesAdd(nums){let c=0,cs=0;const L=Math.max(...nums.map(len));for(let i=0;i<L;i++){const s=nums.reduce((a,x)=>a+dig(x,i),0)+c;c=Math.floor(s/10);if(c)cs++}return cs}
+function borrowsSub(a,b){let c=0,bs=0;for(let i=0;i<len(a);i++){const d=dig(a,i)-c-dig(b,i);c=d<0?1:0;if(c)bs++}return bs}
+function addSteps(nums){const L=Math.max(...nums.map(len));let c=0,out=[];
+  for(let i=0;i<L||c;i++){const ds=nums.filter(x=>len(x)>i).map(x=>dig(x,i));const s=ds.reduce((a,b)=>a+b,0)+c;
+    if(i>=L){out.push(`${RZ[i]}: zostało ${c} z przeniesienia → piszę ${c}`);break}
+    out.push(`${RZ[i]}: ${ds.join(' + ')}${c?` + ${c} (przeniesione)`:''} = ${s}${s>=10?` → piszę ${s%10}, ${Math.floor(s/10)} przenoszę dalej`:''}`);c=Math.floor(s/10)}
+  return out.join('<br>')}
+function subSteps(a,b){let br=0,out=[];const L=len(a);
+  for(let i=0;i<L;i++){const d=dig(a,i),db=len(b)>i?dig(b,i):null;if(i===L-1&&d-br===0&&db==null)break;
+    if(db==null&&!br){out.push(`${RZ[i]}: przepisuję ${d}`);continue}
+    const bb=db??0;let t;
+    if(br&&d===0){t=`${RZ[i]}: tu jest 0, które musi oddać 1 – pożyczam dalej, więc 0 zmienia się w 9: 9 − ${bb} = ${9-bb}`;br=1}
+    else{const top=d-br;if(top<bb){t=`${RZ[i]}: ${br?`${d} − 1 (oddane) = ${top}, `:''}${top} &lt; ${bb}, pożyczam 1 z następnej kolumny: ${top+10} − ${bb} = ${top+10-bb}`;br=1}
+      else{t=`${RZ[i]}: ${br?`${d} − 1 (oddane) = ${top}, `:''}${top} − ${bb} = ${top-bb}`;br=0}}
+    out.push(t)}
+  return out.join('<br>')}
+function noCarryAdd(nums){const L=Math.max(...nums.map(len));let r=0;for(let i=0;i<L;i++)r+=(nums.reduce((a,x)=>a+dig(x,i),0)%10)*10**i;return r}
+function naiveSub(a,b){let r=0;for(let i=0;i<len(a);i++)r+=Math.abs(dig(a,i)-dig(b,i))*10**i;return r}
+function forgotBorrow(a,b){let r=0;for(let i=0;i<len(a);i++){const d=dig(a,i),e=dig(b,i);r+=(d<e?d+10-e:d-e)*10**i}return r}
+function colItem(nums,op){const res=op==='+'?nums.reduce((a,b)=>a+b,0):nums[0]-nums[1];
+  return {t:'col',nums,op,ans:[res],q:`${nums.map(fmt).join(` ${op} `)} = []`,why:`${column(nums,op,res)}<br>${op==='+'?addSteps(nums):subSteps(nums[0],nums[1])}<br>${op==='+'?'Sprawdzenie odejmowaniem':'Sprawdzenie dodawaniem'}: ${op==='+'?`${fmt(res)} − ${fmt(nums[nums.length-1])} = ${fmt(res-nums[nums.length-1])}`:`${fmt(res)} + ${fmt(nums[1])} = ${fmt(nums[0])}`} ✓`}}
+const num=d=>R(10**(d-1),10**d-1);
+
+/* ================= LICZBY SŁOWAMI ================= */
+const W1=['','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć'],
+ W11=['dziesięć','jedenaście','dwanaście','trzynaście','czternaście','piętnaście','szesnaście','siedemnaście','osiemnaście','dziewiętnaście'],
+ W10=['','','dwadzieścia','trzydzieści','czterdzieści','pięćdziesiąt','sześćdziesiąt','siedemdziesiąt','osiemdziesiąt','dziewięćdziesiąt'],
+ W100=['','sto','dwieście','trzysta','czterysta','pięćset','sześćset','siedemset','osiemset','dziewięćset'];
+function w999(n){const h=Math.floor(n/100),t=Math.floor(n/10)%10,u=n%10;const p=[W100[h]];if(t===1)p.push(W11[u]);else{p.push(W10[t]);p.push(W1[u])}return p.filter(Boolean).join(' ')}
+function form(n,f){if(n===1)return f[0];const u=n%10,t=n%100;return u>=2&&u<=4&&!(t>=12&&t<=14)?f[1]:f[2]}
+function words(n){if(n===0)return 'zero';const mln=Math.floor(n/1e6),tys=Math.floor(n/1000)%1000,r=n%1000,p=[];
+  if(mln)p.push(mln===1?'milion':`${w999(mln)} ${form(mln,['milion','miliony','milionów'])}`);
+  if(tys)p.push(tys===1?'tysiąc':`${w999(tys)} ${form(tys,['tysiąc','tysiące','tysięcy'])}`);
+  if(r)p.push(w999(r));return p.join(' ')}
+
+/* ================= DANE DO ZADAŃ ================= */
+const NAZW=[['Nowak','Nowak',102503,100154],['Kowalska','Kowalski',69240,67732],['Wiśniewska','Wiśniewski',55329,53914],['Wójcik','Wójcik',49892,48561],['Kowalczyk','Kowalczyk',49198,47811],['Kamińska','Kamiński',47703,46483],['Lewandowska','Lewandowski',47224,45171],['Zielińska','Zieliński',45555,44534],['Szymańska','Szymański',44529,43254]];
+const nazwHTML=()=>`<div class="ztab"><table class="mt"><thead><tr><th>kobiety</th><th>liczba</th><th>mężczyźni</th><th>liczba</th></tr></thead><tbody>${NAZW.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[2])}</td><td>${r[1]}</td><td>${fmt(r[3])}</td></tr>`).join('')}</tbody></table></div>`;
+const MIASTA=[['poniżej 10 000',638],['od 10 000 do 19 999',177],['od 20 000 do 99 999',171],['od 100 000 do 199 999',21],['200 000 i więcej',13]];
+const miastaHTML=()=>`<div class="ztab"><table class="mt"><thead><tr><th>liczba mieszkańców</th><th>liczba miast</th></tr></thead><tbody>${MIASTA.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`;
+const zl=n=>`${fmt(n)} zł`;
+
+/* ================= GENERATORY ================= */
+const G={
+ dod:{
+  two(){let a,b;do{a=num(pick([3,3,4,4]));b=num(pick([3,3,4]))}while(carriesAdd([a,b])<2);return colItem([a,b],'+')},
+  diff(){let a,b;do{a=num(pick([4,5]));b=num(pick([2,3]))}while(carriesAdd([a,b])<2);return colItem(shuffle([a,b]),'+')},
+  three(){let n;do{n=[num(pick([3,4])),num(pick([2,3])),num(pick([3,4]))]}while(carriesAdd(n)<2);return colItem(n,'+')},
+  big(){let n;do{n=[num(4),num(5),num(3)]}while(carriesAdd(n)<2);return colItem(n,'+')},
+  err(){let a,b;do{a=num(pick([3,4]));b=num(3)}while(carriesAdd([a,b])<2);const s=a+b,w1=noCarryAdd([a,b]);let o=[fmt(s),fmt(w1),fmt(s+10),fmt(s-100>0?s-100:s+100)];o=[...new Set(o)];
+    return {t:'choice',q:`Który wynik dodawania ${fmt(a)} + ${fmt(b)} jest poprawny?`,opts:o,why:`${column([a,b],'+',s)}<br>${addSteps([a,b])}<br>Częsty błąd: zapomnieć o przeniesieniu – wtedy wychodzi ${fmt(w1)}.`}},
+ },
+ odj:{
+  three(){let a,b;do{a=num(3);b=R(100,a-1)}while(borrowsSub(a,b)<1||String(a).includes('0'));return colItem([a,b],'−')},
+  four(){let a,b;do{a=num(4);b=R(1000,a-1)}while(borrowsSub(a,b)<2||String(a).includes('0'));return colItem([a,b],'−')},
+  diff(){let a,b;do{a=num(4);b=num(pick([2,3]))}while(borrowsSub(a,b)<2||String(a).slice(1).includes('0'));return colItem([a,b],'−')},
+  two(){let a,b;do{a=num(3);b=R(100,a-1)}while(borrowsSub(a,b)<2);return colItem([a,b],'−')},
+  err(){let a,b;do{a=num(pick([3,4]));b=R(10**(len(a)-1),a-1)}while(borrowsSub(a,b)<2);const r=a-b,w1=naiveSub(a,b),w2=forgotBorrow(a,b);let o=[...new Set([r,w1,w2,r+10].map(fmt))];if(o.length<3)o.push(fmt(r+100));
+    return {t:'choice',q:`Który wynik odejmowania ${fmt(a)} − ${fmt(b)} jest poprawny?`,opts:o,why:`${column([a,b],'−',r)}<br>${subSteps(a,b)}<br>Częste błędy: odejmowanie mniejszej cyfry od większej w każdej kolumnie (${fmt(w1)}) albo zapominanie o oddanej jedynce (${w2!==w1?fmt(w2):'—'}).`}},
+ },
+ zera:{
+  hund(){const a=R(2,9)*100+pick([0,0,R(1,9)]),b=R(101,a-1);return colItem([a,b],'−')},
+  thou(){const a=R(2,9)*1000+pick([0,R(1,9),R(1,9)*10,R(1,9)*100+R(1,9)]),b=R(101,a-1);if(borrowsSub(a,b)<2)return G.zera.thou();return colItem([a,b],'−')},
+  mid(){let a;do{a=num(4)}while(!/0/.test(String(a).slice(1)));const b=R(100,a-1);if(borrowsSub(a,b)<2)return G.zera.mid();return colItem([a,b],'−')},
+  cwc(){const s=R(2,9);if(Math.random()<.5)return {t:'fill',q:`${s} setek to ${s-1} setek i 10 dziesiątek, czyli ${s-1} setek, 9 dziesiątek i [] jedności.`,ans:[10],why:`1 dziesiątka = 10 jedności. Z 10 dziesiątek oddajemy jedną: zostaje 9 dziesiątek i 10 jedności. ${s} setek = ${s*100} = ${(s-1)*100} + 90 + 10.`};
+    const j=R(1,9);return {t:'fill',q:`${s} setek i ${j} jedności to ${s-1} setek, 10 dziesiątek i ${j} jedności, czyli ${s-1} setek, 9 dziesiątek i [] jedności.`,ans:[10+j],why:`Jedna dziesiątka zamienia się w 10 jedności i dochodzi do ${j}: 10 + ${j} = ${10+j}. ${fmt(s*100+j)} = ${(s-1)*100} + 90 + ${10+j}.`}},
+  err(){const a=R(2,9)*pick([100,1000])+pick([0,R(1,9)]),b=R(101,a-1);if(borrowsSub(a,b)<2)return G.zera.err();const r=a-b,w1=naiveSub(a,b),w2=forgotBorrow(a,b);let o=[...new Set([r,w1,w2,r+100].map(fmt))];
+    return {t:'choice',q:`Ile to jest ${fmt(a)} − ${fmt(b)}?`,opts:o,why:`${column([a,b],'−',r)}<br>${subSteps(a,b)}`}},
+ },
+ spr:{
+  x(){const a=R(100,999),s=R(a+200,a+5000);return {t:'fill',q:`x + ${fmt(a)} = ${fmt(s)}, więc x = []`,ans:[s-a],why:`Brakujący składnik: suma − znany składnik: ${fmt(s)} − ${fmt(a)} = ${fmt(s-a)}.<br>${column([s,a],'−',s-a)}<br>Sprawdzenie: ${fmt(s-a)} + ${fmt(a)} = ${fmt(s)} ✓`}},
+  y(){const a=R(100,999),s=R(a+1000,a+6000);return {t:'fill',q:`${fmt(a)} + y = ${fmt(s)}, więc y = []`,ans:[s-a],why:`y = ${fmt(s)} − ${fmt(a)} = ${fmt(s-a)}.<br>${column([s,a],'−',s-a)}<br>Sprawdzenie: ${fmt(a)} + ${fmt(s-a)} = ${fmt(s)} ✓`}},
+  z(){const a=R(100,999),d=R(1000,6000);return {t:'fill',q:`z − ${fmt(a)} = ${fmt(d)}, więc z = []`,ans:[d+a],why:`Od z odjęto ${a} i wyszło ${fmt(d)}, więc z jest większe – dodajemy: ${fmt(d)} + ${fmt(a)} = ${fmt(d+a)}.<br>${column([d,a],'+',d+a)}`}},
+  w(){const d=R(300,999),a=R(d+1000,9999);return {t:'fill',q:`${fmt(a)} − w = ${fmt(d)}, więc w = []`,ans:[a-d],why:`Od ${fmt(a)} odejmujemy wynik: w = ${fmt(a)} − ${fmt(d)} = ${fmt(a-d)}.<br>${column([a,d],'−',a-d)}<br>Sprawdzenie: ${fmt(a)} − ${fmt(a-d)} = ${fmt(d)} ✓`}},
+  which(){const a=R(1000,9999),b=R(100,999),r=a-b;return {t:'choice',q:`Którym działaniem sprawdzisz, czy ${fmt(a)} − ${fmt(b)} = ${fmt(r)}?`,opts:[`${fmt(r)} + ${fmt(b)} = ${fmt(a)}`,`${fmt(a)} + ${fmt(b)} = ${fmt(r)}`,`${fmt(r)} − ${fmt(b)} = ${fmt(a)}`,`${fmt(a)} + ${fmt(r)} = ${fmt(b)}`],why:`Odejmowanie sprawdzamy dodawaniem: wynik + to, co odjęliśmy = liczba, od której odejmowaliśmy. ${fmt(r)} + ${fmt(b)} = ${fmt(a)} ✓`}},
+  kuba(){let a,b;do{a=R(1000,9999);b=R(100,999)}while(borrowsSub(a,b)<2);const r=a-b,ok=Math.random()<.45,k=ok?r:(Math.random()<.5?forgotBorrow(a,b):r+100);if(!ok&&k===r)return G.spr.kuba();const chk=k+b;
+    return {t:'choice',keep:true,q:`Kuba obliczył: ${fmt(a)} − ${fmt(b)} = ${fmt(k)}. Sprawdź dodawaniem. Czy to dobry wynik?`,opts:[`Tak, bo ${fmt(k)} + ${fmt(b)} = ${fmt(a)}`,`Nie, bo ${fmt(k)} + ${fmt(b)} = ${fmt(chk===a?a+10:chk)}, a powinno wyjść ${fmt(a)}`],okIdx:ok?0:1,why:`${fmt(k)} + ${fmt(b)} = ${fmt(chk)}. ${ok?'Wyszło dokładnie '+fmt(a)+', więc wynik jest dobry.':`Nie wyszło ${fmt(a)}, więc wynik jest zły. Poprawnie: ${fmt(r)}.<br>${column([a,b],'−',r)}`}`}},
+  back(){const a=R(1000,9999),b=R(100,999),s=a+b;return {t:'fill',q:`${fmt(a)} + ${fmt(b)} = ${fmt(s)}. Sprawdź odejmowaniem: ${fmt(s)} − ${fmt(b)} = []`,ans:[a],why:`Dodawanie sprawdzamy odejmowaniem: suma − jeden składnik = drugi składnik. ${fmt(s)} − ${fmt(b)} = ${fmt(a)} ✓`}},
+ },
+ slowa:{
+  diffW(){const a=R(100,999)*1000+R(0,999),b=R(10,99)*1000+R(0,9)*100;return {t:'fill',big:1,q:`Oblicz różnicę liczb ${words(a)} i ${words(b)}. []`,ans:[a-b],why:`${words(a)} = ${fmt(a)}, ${words(b)} = ${fmt(b)}.<br>${column([a,b],'−',a-b)}`}},
+  lessW(){const a=R(1001,9999),d=R(11,99);return {t:'fill',q:`Znajdź liczbę o ${words(d)} mniejszą od liczby ${words(a)}. []`,ans:[a-d],why:`„O … mniejsza” – odejmujemy: ${fmt(a)} − ${d} = ${fmt(a-d)}.<br>${column([a,d],'−',a-d)}`}},
+  moreW(){const a=R(1001,9999),d=R(101,999);return {t:'fill',q:`Znajdź liczbę o ${words(d)} większą od liczby ${words(a)}. []`,ans:[a+d],why:`„O … większa” – dodajemy: ${fmt(a)} + ${d} = ${fmt(a+d)}.<br>${column([a,d],'+',a+d)}`}},
+  howW(){const b=R(10,30)*1000+R(100,999),a=b+R(101,999);return {t:'fill',q:`O ile mniejsza jest liczba ${words(b)} od liczby ${words(a)}? []`,ans:[a-b],why:`„O ile” – odejmujemy większą minus mniejszą: ${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}.<br>${column([a,b],'−',a-b)}`}},
+  minW(){const v=pick([[10000,'najmniejszej liczby pięciocyfrowej'],[1000,'najmniejszej liczby czterocyfrowej'],[100000,'najmniejszej liczby sześciocyfrowej']]),b=R(Math.floor(v[0]/3),v[0]-1);return {t:'fill',q:`Od ${v[1]} odejmij liczbę ${words(b)}. []`,ans:[v[0]-b],why:`Najmniejsza liczba ${v[1].split(' ').pop()} to ${fmt(v[0])} (jedynka i same zera). ${fmt(v[0])} − ${fmt(b)} = ${fmt(v[0]-b)}.<br>${column([v[0],b],'−',v[0]-b)}`}},
+  sumW(){const a=R(1,9)*1e6+R(0,99)*1000,b=R(100,999)*1000+R(1,999);return {t:'fill',big:1,q:`Oblicz sumę liczb ${words(a)} i ${words(b)}. []`,ans:[a+b],why:`${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}`}},
+  maxSum(){const sets=[[3,4,5],[2,3,4],[3,5],[2,4,5]];const ks=pick(sets);const W={2:'dwucyfrowej',3:'trzycyfrowej',4:'czterocyfrowej',5:'pięciocyfrowej'};const s=ks.reduce((a,k)=>a+10**k-1,0);
+    return {t:'fill',q:`Oblicz sumę największej liczby ${ks.map(k=>W[k]).join(', ')}. []`.replace(/, ([^,]*)$/,' i $1'),ans:[s],why:`Największe liczby to same dziewiątki: ${ks.map(k=>fmt(10**k-1)).join(' + ')} = ${fmt(s)}.`}},
+  smart(){const ns=[pick([99,98,999,998]),pick([999,9999,9998,9997]),pick([9999,9995,9998,999])].map(x=>x);const s=ns.reduce((a,b)=>a+b,0),rd=ns.map(x=>10**len(x)),miss=rd.reduce((a,b)=>a+b,0)-s;
+    return {t:'fill',q:`Oblicz sprytnie: ${ns.map(fmt).join(' + ')} = []`,ans:[s],why:`Każda liczba jest blisko pełnej: ${ns.map((x,i)=>`${fmt(x)} = ${fmt(rd[i])} − ${rd[i]-x}`).join(', ')}. Razem ${fmt(rd.reduce((a,b)=>a+b,0))} − ${miss} = ${fmt(s)}.`}},
+  digits(){let d;do{d=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,5)}while(!d.includes(0)&&Math.random()<.5);let mx=0,mn=1e9,ex1='',ex2='';
+    const perm=(a,p=[])=>{if(!a.length){if(p[0]&&p[3]){const t=p[0]*100+p[1]*10+p[2],u=p[3]*10+p[4],s=t+u;if(s>mx){mx=s;ex1=`${t} + ${u}`}if(s<mn){mn=s;ex2=`${t} + ${u}`}}return}a.forEach((x,i)=>perm(a.filter((_,j)=>j!==i),p.concat(x)))};perm(d);
+    return {t:'fill',q:`Z cyfr ${d.join(', ')} (każda dokładnie raz) ułóż liczbę trzycyfrową i dwucyfrową tak, aby ich suma była jak największa, a potem jak najmniejsza. Największa suma: [], najmniejsza suma: []`,ans:[mx,mn],why:`Największa: największa cyfra na miejscu setek, dwie następne na miejscach dziesiątek, np. ${ex1} = ${mx}. Najmniejsza: najmniejsza cyfra (nie 0) na setkach, małe cyfry na dziesiątkach (liczba nie może zaczynać się od 0), np. ${ex2} = ${mn}.`}},
+  six(){const P=[['Czy suma liczby trzycyfrowej i czterocyfrowej może być liczbą sześciocyfrową?',false,'Największa możliwa suma to 999 + 9999 = 10 998 – ma pięć cyfr.'],['Czy suma dwóch liczb czterocyfrowych może być liczbą pięciocyfrową?',true,'Tak, np. 9999 + 9999 = 19 998.'],['Czy suma dwóch liczb trzycyfrowych może być liczbą trzycyfrową?',true,'Tak, np. 100 + 200 = 300.'],['Czy suma dwóch liczb dwucyfrowych może być liczbą czterocyfrową?',false,'Największa suma to 99 + 99 = 198 – ma trzy cyfry.'],['Czy różnica dwóch liczb czterocyfrowych może być liczbą jednocyfrową?',true,'Tak, np. 1005 − 1000 = 5.']],[q,a,w]=pick(P);
+    return {t:'choice',keep:true,q,opts:['Tak','Nie'],okIdx:a?0:1,why:w}},
+ },
+ tekst:{
+  dress(){const a=R(300,999),b=R(100,a-60);return {t:'fill',q:`Pani Joanna miała w portfelu ${zl(a)}. Kupiła sukienkę za ${zl(b)}. Ile pieniędzy jej zostało? [] zł`,ans:[a-b],why:`Zostało – odejmujemy: ${a} − ${b} = ${a-b}.<br>${column([a,b],'−',a-b)}`}},
+  both(){const a=R(1000,3000),b=R(150,999);return {t:'fill',q:`Pan Nowak ma w portfelu ${zl(a)}, a pani Nowakowa ${zl(b)}. Ile razem mają pieniędzy? [] zł`,ans:[a+b],why:`Razem – dodajemy: ${fmt(a)} + ${b} = ${fmt(a+b)}.<br>${column([a,b],'+',a+b)}`}},
+  more(){const a=R(250,600),b=R(100,a-30);return {t:'fill',q:`Pan Adam ma ${zl(a)}, a pani Ewa ${zl(b)}. O ile więcej pieniędzy ma pan Adam? [] zł`,ans:[a-b],why:`„O ile więcej” – odejmujemy: ${a} − ${b} = ${a-b}.<br>${column([a,b],'−',a-b)}`}},
+  ever(){const v=Math.random()<.4?[8848,10994,'Mount Everest','dno Rowu Mariańskiego']:[R(4000,8800),R(5000,10994),'szczyt góry','dno rowu oceanicznego'];const [h,d,n1,n2]=v;
+    return {t:'fill',q:`${cap(n1)} ma ${fmt(h)} m nad poziomem morza, a ${n2} leży ${fmt(d)} m pod poziomem morza. Jaką wysokość miałby ${n1==='Mount Everest'?'Mount Everest':'szczyt'}, gdybyśmy mierzyli ją od ${n2==='dno Rowu Mariańskiego'?'dna rowu':'dna'}? [] m`,ans:[h+d],why:`Jedno jest nad, a drugie pod poziomem morza, więc dodajemy obie odległości: ${fmt(h)} + ${fmt(d)} = ${fmt(h+d)} m.<br>${column([h,d],'+',h+d)}`}},
+  trails(){const a=R(2000,9999),b=R(20000,49999);return {t:'fill',q:`Na stronie internetowej opisano ${fmt(a)} km szlaków rowerowych i ${fmt(b)} km innych szlaków. Ile razem kilometrów szlaków opisano? [] km`,ans:[a+b],why:`${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}<br>${column([a,b],'+',a+b)}`}},
+  arena(){const a=R(2000,4000),b=R(5000,7000),c=R(500,999);return {t:'fill',q:`W hali na trybunie dolnej jest ${fmt(a)} miejsc, na górnej ${fmt(b)} miejsc, a w lożach ${c}. Ile miejsc siedzących jest w hali? []`,ans:[a+b+c],why:`Dodajemy trzy liczby: ${fmt(a)} + ${fmt(b)} + ${c} = ${fmt(a+b+c)}<br>${column([a,b,c],'+',a+b+c)}`}},
+  border(){const T=R(3000,4000),M=R(300,600),L=T-M;return {t:'fill',q:`Cała granica pewnego państwa ma ${fmt(T)} km, z czego granica morska ma ${M} km. O ile kilometrów granica lądowa jest dłuższa od granicy morskiej?<br>długość granicy lądowej: [] km<br>o ile dłuższa: [] km`,ans:[L,L-M],why:`Krok 1 – granica lądowa: ${fmt(T)} − ${M} = ${fmt(L)} km. Krok 2 – o ile dłuższa: ${fmt(L)} − ${M} = ${fmt(L-M)} km. <b>Uwaga:</b> ${fmt(T)} km to CAŁA granica, nie lądowa!`}},
+  years(){const Y=R(1990,2010),A=R(100,122),B0=Y-A,E=pick([1918,1939,1945,1966]);if(E<=B0)return G.tekst.years();return {t:'fill',q:`Pewna kobieta zmarła w roku ${Y}, przeżywszy ${A} ${form(A,['rok','lata','lat'])}.<br>W którym roku się urodziła? []<br>Ile lat miała w roku ${E}? []`,ans:[B0,E-B0],why:`Rok urodzenia: ${Y} − ${A} = ${B0}. Wiek w ${E} roku: ${E} − ${B0} = ${E-B0}.`}},
+  names(){const r=pick(NAZW);return {t:'fill',pre:nazwHTML(),q:`O ile więcej kobiet o nazwisku ${r[0]} niż mężczyzn o nazwisku ${r[1]} żyło w Polsce na początku 2022 roku? []`,ans:[r[2]-r[3]],why:`${fmt(r[2])} − ${fmt(r[3])} = ${fmt(r[2]-r[3])}<br>${column([r[2],r[3]],'−',r[2]-r[3])}`}},
+  names2(){const [x,y]=shuffle(NAZW.slice(1)).slice(0,2);const s1=x[2]+x[3],s2=y[2]+y[3],[a,b,na,nb]=s1>s2?[s1,s2,x,y]:[s2,s1,y,x];
+    return {t:'fill',pre:nazwHTML(),q:`O ile więcej było osób o nazwisku ${na[0]} lub ${na[1]} niż osób o nazwisku ${nb[0]} lub ${nb[1]}?<br>${na[0]} + ${na[1]}: []<br>${nb[0]} + ${nb[1]}: []<br>o ile więcej: []`,ans:[a,b,a-b],why:`Najpierw dodaj kobiety i mężczyzn: ${fmt(na[2])} + ${fmt(na[3])} = ${fmt(a)} oraz ${fmt(nb[2])} + ${fmt(nb[3])} = ${fmt(b)}. Potem odejmij: ${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}.`}},
+  bike(){const s=[R(100,199),R(200,299),R(100,199)];return {t:'fill',q:`Wyścig kolarski miał trzy etapy: ${s.join(' km, ')} km. Ile kilometrów przejechali kolarze w czasie całego wyścigu? [] km`,ans:[s[0]+s[1]+s[2]],why:`${s.join(' + ')} = ${s[0]+s[1]+s[2]}<br>${column(s,'+',s[0]+s[1]+s[2])}`}},
+  game(){const a=[R(10,35),R(10,35),R(10,35),R(10,35)],b=[R(10,35),R(10,35),R(10,35),R(10,35)];const sa=a.reduce((x,y)=>x+y),sb=b.reduce((x,y)=>x+y);if(sa===sb)return G.tekst.game();
+    return {t:'fill',pre:`<div class="ztab"><table class="mt"><thead><tr><th>kwarta</th><th>Utah</th><th>Chicago</th></tr></thead><tbody>${['I','II','III','IV'].map((k,i)=>`<tr><td>${k}</td><td>${a[i]}</td><td>${b[i]}</td></tr>`).join('')}</tbody></table></div>`,q:`Jaki był wynik meczu? Utah [] : Chicago []`,ans:[sa,sb],why:`Utah: ${a.join(' + ')} = ${sa}. Chicago: ${b.join(' + ')} = ${sb}. Wynik ${sa} : ${sb} – wygrało ${sa>sb?'Utah':'Chicago'}.`}},
+  cities(){const P=[['wszystkich miast',[0,1,2,3,4]],['miast liczących od 10 000 do 99 999 mieszkańców',[1,2]],['miast liczących poniżej 20 tys. mieszkańców',[0,1]],['miast liczących 100 000 mieszkańców i więcej',[3,4]],['miast liczących co najmniej 20 000 mieszkańców',[2,3,4]]],[t,ix]=pick(P),s=ix.reduce((a,i)=>a+MIASTA[i][1],0);
+    return {t:'fill',pre:miastaHTML(),q:`Ile w 2025 roku było w Polsce ${t}? []`,ans:[s],why:`Dodaj właściwe wiersze tabeli: ${ix.map(i=>MIASTA[i][1]).join(' + ')} = ${s}.`}},
+  three(){const n=R(500,3000),s=3*n+3;return {t:'fill',q:`Suma trzech kolejnych liczb naturalnych jest równa ${fmt(s)}. Jakie to liczby? [], [], []`,ans:[n,n+1,n+2],why:`Środkowa liczba to ${fmt(s)} : 3 = ${fmt(n+1)}, więc liczby to ${fmt(n)}, ${fmt(n+1)}, ${fmt(n+2)}. Sprawdzenie: ${fmt(n)} + ${fmt(n+1)} + ${fmt(n+2)} = ${fmt(s)} ✓`}},
+ },
+};
+function make(topic,name){
+  let raw=G[topic][name]();
+  const it={...raw,topic,gen:[topic,name]};
+  if(it.t==='choice'){const oi=raw.okIdx??0;const o=raw.opts.map((x,i)=>({x,ok:i===oi}));it.opts=raw.keep?o:shuffle(o)}
+  return it;
+}
+function anyFrom(topic){return make(topic,pick(Object.keys(G[topic])))}
+
+/* ================= MNOŻENIE I DZIELENIE – POMOCNICZE ================= */
+function mulSteps(a,b){let c=0;const out=[],L=len(a);
+  for(let i=0;i<L;i++){const d=dig(a,i),p=d*b+c;
+    out.push(`${RZ[i]}: ${b} · ${d}${c?` + ${c} (przeniesione)`:''} = ${p}${i<L-1?(p>=10?` → piszę ${p%10}, ${Math.floor(p/10)} przenoszę`:` → piszę ${p}`):` → piszę ${p}`}`);c=Math.floor(p/10)}
+  return out.join('<br>')}
+function mulCol(a,b){const res=a*b,bs=String(b),parts=[];for(let i=0;i<bs.length;i++){const d=dig(b,i);if(d)parts.push([a*d,i,d])}
+  const W=Math.max(len(a),len(b),len(res))+1,pad=(s,w)=>String(s).padStart(w,' ');
+  const top=pad(fmtC(a),W)+'\n·'+pad(fmtC(b),W-1);
+  if(parts.length===1)return `<span class="colw"><span>${top}</span><span class="cr">${pad(res,W)}</span></span>`;
+  const pl=parts.map(([p,i],j)=>(j===parts.length-1?'+':' ')+pad(String(p)+' '.repeat(i),W-1));
+  return `<span class="colw"><span>${top}</span><span class="cr">${pl.join('\n')}</span><span class="cr">${pad(res,W)}</span></span>`}
+const fmtC=n=>String(n);
+function mulExplain(a,b){const bs=String(b),L=[];for(let i=0;i<bs.length;i++){const d=dig(b,i);
+    if(!d){L.push(`${['jedności','dziesiątki','setki','tysiące'][i]} drugiej liczby to 0 – ten wiersz pomijamy (same zera)`);continue}
+    L.push(`${fmt(a)} · ${d}${i?` ${['','dziesiątek','setek','tysięcy'][i]}`:''} = ${fmt(a*d)}${i?` → piszę przesunięte o ${i} ${i===1?'miejsce':'miejsca'} w lewo`:''}`)}
+  return L.join('<br>')+`<br>Na końcu dodaję wiersze: ${fmt(a*b)}.`}
+function divSteps(a,d){const s=String(a);let r=0,q='',started=false;const out=[];
+  for(let i=0;i<s.length;i++){const cur=r*10+(+s[i]);
+    if(!started&&cur<d&&i<s.length-1){out.push(`${cur} &lt; ${d} – bierzemy razem z następną cyfrą`);r=cur;continue}
+    const k=Math.floor(cur/d);q+=k;started=true;
+    out.push(k?`${cur} : ${d} = ${k} (${k} · ${d} = ${k*d}), zostaje ${cur-k*d}`:`${cur} &lt; ${d} → w wyniku piszę <b>0</b>${i<s.length-1?' i dopisuję następną cyfrę':''}`);r=cur-k*d}
+  const Q=parseInt(q,10);
+  return out.join('<br>')+`<br>Wynik: ${fmt(Q)}${r?` r ${r}`:''}. Sprawdzenie: ${fmt(Q)} · ${d} = ${fmt(Q*d)}${r?` i ${fmt(Q*d)} + ${r} = ${fmt(a)}`:''} ✓`}
+function mulItem(a,b,swap){return {t:'col',nums:[a,b],op:'·',ans:[a*b],q:`${swap?`${b} · ${fmt(a)}`:`${fmt(a)} · ${b}`} = []`,why:`${column([a,b],'·',a*b)}<br>${mulSteps(a,b)}${swap?`<br>Kolejność nie ma znaczenia: ${b} · ${fmt(a)} = ${fmt(a)} · ${b}. W słupku większą liczbę piszemy na górze.`:''}`}}
+function carriesMul(a,b){let c=0,n=0;for(let i=0;i<len(a);i++){const p=dig(a,i)*b+c;c=Math.floor(p/10);if(c)n++}return n}
+function noCarryMul(a,b){let r=0;for(let i=0;i<len(a);i++)r+=(dig(a,i)*b%10)*10**i;return r}
+const noZero=n=>!String(n).includes('0');
+const zerosEnd=n=>{let k=0;while(n>0&&n%10===0){n/=10;k++}return k};
+const strip=n=>{let k=0;while(n%10===0){n/=10;k++}return [n,k]};
+const zerW=k=>k===1?'zero':k<5?'zera':'zer';
+function divItem(a,d,extra){const q=Math.floor(a/d),r=a%d;return {t:'fill',q:`${fmt(a)} : ${d} = [] r []`,ans:[q,r],why:`${divSteps(a,d)}${extra||''}`,dz:1}}
+
+/* ================= GENERATORY – DALSZE TEMATY ================= */
+Object.assign(G,{
+ mn1:{
+  col3(){let a,b;do{a=num(3);b=R(3,9)}while(carriesMul(a,b)<2);return mulItem(a,b)},
+  col4(){let a,b;do{a=num(4);b=R(3,9)}while(carriesMul(a,b)<2);return mulItem(a,b)},
+  col0(){let a,b;do{a=num(4);b=R(3,9)}while(!/0/.test(String(a).slice(1,3))||carriesMul(a,b)<1);return mulItem(a,b)},
+  swap(){let a,b;do{a=num(4);b=R(2,9)}while(carriesMul(a,b)<2);return mulItem(a,b,true)},
+  err(){let a,b;do{a=num(3);b=R(3,9)}while(carriesMul(a,b)<2);const r=a*b,w=noCarryMul(a,b);const o=[...new Set([r,w,r+10*b,r-b].map(fmt))];
+    return {t:'choice',q:`Który wynik mnożenia ${a} · ${b} jest poprawny?`,opts:o,why:`${column([a,b],'·',r)}<br>${mulSteps(a,b)}<br>Częsty błąd: nie dodać przeniesionej liczby – wtedy wychodzi ${fmt(w)}.`}},
+  words(){if(Math.random()<.5){const a=num(3),b=R(3,9);return {t:'fill',q:`Pomnóż przez ${W1[b]} liczbę ${words(a)}. []`,ans:[a*b],why:`${words(a)} = ${a}. ${a} · ${b} = ${fmt(a*b)}<br>${column([a,b],'·',a*b)}`}}
+    const a=R(10000,99999),b=R(3,9);return {t:'fill',q:`Znajdź liczbę ${W1[b]} razy większą niż ${words(a)}. []`,ans:[a*b],why:`„${cap(W1[b])} razy większa” – mnożymy: ${fmt(a)} · ${b} = ${fmt(a*b)}<br>${column([a,b],'·',a*b)}`}},
+  mental(){const a=R(2,5),t=R(1,4)*10,u=R(3,9),n=t+u;return {t:'fill',q:`Oblicz w pamięci: ${a} · ${n} = ${a} · ${t} + ${a} · ${u} = []`,ans:[a*n],why:`${a} · ${t} = ${a*t}, ${a} · ${u} = ${a*u}, razem ${a*t} + ${a*u} = ${a*n}.`}},
+  times(){const a=num(3),b=R(3,9);return {t:'fill',q:`Znajdź liczbę ${b} razy większą niż ${a}. []`,ans:[a*b],why:`${b} razy większa → mnożę: ${a} · ${b} = ${fmt(a*b)}<br>${mulSteps(a,b)}`}},
+ },
+ mz:{
+  tens(){const P=[[R(2,9),R(2,9)],[R(11,19),R(2,9)]],[x0,y0]=pick(P),i=R(0,2),j=R(1,2);const x=x0*10**i,y=y0*10**j;
+    return {t:'fill',q:`${fmt(x)} · ${fmt(y)} = []`,ans:[x*y],why:`Mnożę bez zer: ${x0} · ${y0} = ${x0*y0}, potem dopisuję wszystkie zera z obu liczb (${i+j}): ${fmt(x*y)}.`}},
+  col(){let a;do{a=num(3)}while(a%10===0);const b=R(2,9),k=R(1,2),y=b*10**k;return {t:'fill',q:`${a} · ${fmt(y)} = []`,ans:[a*y],why:`Podpisuję ${b} pod cyfrą jedności, mnożę ${a} · ${b} = ${fmt(a*b)}, dopisuję ${k} ${zerW(k)}: ${fmt(a*y)}.<br>${column([a,b],'·',a*b)}<br>${mulSteps(a,b)}`}},
+  both(){let a;do{a=num(pick([2,3]))}while(a%10===0);const ka=R(1,2),b=R(2,9),kb=R(1,2),x=a*10**ka,y=b*10**kb;
+    return {t:'fill',q:`${fmt(x)} · ${fmt(y)} = []`,ans:[x*y],why:`Zera na końcu obu liczb odkładam na bok (${ka} + ${kb} = ${ka+kb}). Mnożę ${a} · ${b} = ${fmt(a*b)} i dopisuję ${ka+kb} ${zerW(ka+kb)}: ${fmt(x*y)}.`}},
+  zeros(){const P=[[50,40],[25,40],[500,60],[250,80],[50,20],[70,200],[130,20],[60,500],[35,20],[45,200],[120,50]],[x,y]=pick(P),z=zerosEnd(x*y),zf=zerosEnd(x)+zerosEnd(y);
+    return {t:'fill',q:`Ile zer jest na końcu wyniku ${x} · ${y}? []`,ans:[z],why:`${x} · ${y} = ${fmt(x*y)} – na końcu ${z} ${zerW(z)}.${z>zf?` Uwaga! W liczbach są tylko ${zf} ${zerW(zf)}, ale ${strip(x)[0]} · ${strip(y)[0]} = ${strip(x)[0]*strip(y)[0]} też kończy się zerem (bo 5 · parzysta daje 10).`:''}`}},
+  err(){let a;do{a=num(3)}while(a%10===0);const b=R(2,9)*10;const r=a*b;const o=[...new Set([r,r/10,r*10,a*(b/10)+10].map(fmt))];
+    return {t:'choice',q:`Ile to jest ${a} · ${b}?`,opts:o,why:`${a} · ${b/10} = ${fmt(a*b/10)}, dopisuję jedno zero: ${fmt(r)}.`}},
+  text(){const v=pick(['bird','sec','blink']);
+    if(v==='bird'){const f=pick([2000,1500,3000]);const [c0,z0]=strip(f);return {t:'fill',q:`Każdego dnia koliber odwiedza około ${fmt(f)} kwiatów. Ile kwiatów odwiedza w ciągu roku (365 dni)? []`,ans:[f*365],why:`${fmt(f)} · 365: mnożę 365 · ${c0} = ${fmt(365*c0)} i dopisuję ${z0} ${zerW(z0)}: ${fmt(f*365)}.`}}
+    if(v==='sec'){const h=pick([20,30,40,60,90]);return {t:'fill',q:`Godzina ma 3600 sekund. Ile sekund ma ${h} godzin? []`,ans:[3600*h],why:`3600 · ${h}: 36 · ${h/10} = ${36*h/10}, dopisuję 3 zera: ${fmt(3600*h)}.`}}
+    const hh=pick([10,12,8,6]);return {t:'fill',q:`Oko mruga przeciętnie 25 razy w ciągu minuty. Ile razy mrugasz w ciągu ${hh} godzin? []`,ans:[25*60*hh],why:`W godzinie: 25 · 60 = 1500 razy. W ${hh} godzin: 1500 · ${hh} = ${fmt(1500*hh)}.`}},
+ },
+ mw:{
+  dd(){const a=R(12,99),b=R(12,99);return {t:'fill',q:`${a} · ${b} = []`,ans:[a*b],why:`${mulCol(a,b)}<br>${mulExplain(a,b)}`}},
+  td(){const a=num(3),b=R(12,99);return {t:'fill',big:1,q:`${a} · ${b} = []`,ans:[a*b],why:`${mulCol(a,b)}<br>${mulExplain(a,b)}`}},
+  tt(){const a=num(3),b=R(1,9)*100+R(1,9);return {t:'fill',big:1,q:`${a} · ${b} = []`,ans:[a*b],why:`${mulCol(a,b)}<br>${mulExplain(a,b)}<br>W ${b} dziesiątki to 0 – w krótszym zapisie ten wiersz pomijamy, ale następny przesuwamy o <b>dwa</b> miejsca.`}},
+  ends(){let a,b;do{a=R(11,99);b=R(11,99)}while(a%10===0||b%10===0);const ka=R(1,2),kb=R(1,2),x=a*10**ka,y=b*10**kb;
+    return {t:'fill',big:1,q:`${fmt(x)} · ${fmt(y)} = []`,ans:[x*y],why:`Odkładam zera (${ka} + ${kb} = ${ka+kb}), mnożę ${a} · ${b} = ${fmt(a*b)}, dopisuję ${ka+kb} ${zerW(ka+kb)}: ${fmt(x*y)}.<br>${mulCol(a,b)}`}},
+  pow(){const v=pick([['sq',R(11,29)],['sq',R(2,9)*10],['sq',R(11,25)*10],['cu',R(2,9)],['cu',R(2,9)*10]]),[k,n]=v;const r=k==='sq'?n*n:n*n*n;
+    return {t:'fill',big:1,q:`${n}${k==='sq'?'²':'³'} = []`,ans:[r],why:k==='sq'?`${n}² = ${n} · ${n} = ${fmt(r)} (kwadrat – liczba razy ta sama liczba).`:`${n}³ = ${n} · ${n} · ${n} = ${fmt(n*n)} · ${n} = ${fmt(r)} (sześcian – trzy razy ta sama liczba).`}},
+  err(){const a=num(3),b=R(12,99);const r=a*b,w=a*(b%10)+a*Math.floor(b/10);const o=[...new Set([r,w,r+a,r-10*a].map(fmt))];
+    return {t:'choice',q:`Który wynik mnożenia ${a} · ${b} jest poprawny?`,opts:o,why:`${mulCol(a,b)}<br>${mulExplain(a,b)}<br>Częsty błąd: drugi wiersz (dziesiątki) zapisać bez przesunięcia – wtedy wychodzi ${fmt(w)}.`}},
+  compare(){const a=R(100,150),b=a+pick([2,4]),p=a*b,dd=pick([-2,-1,1,2]),n=p+dd;
+    const o=['mniejsza o 1','większa o 1','mniejsza o 2','większa o 2'];const ok=dd===-1?0:dd===1?1:dd===-2?2:3;
+    return {t:'choice',keep:true,q:`Liczba ${fmt(n)} jest od liczby ${a} · ${b}:`,opts:o,okIdx:ok,why:`${a} · ${b} = ${fmt(p)}. ${fmt(n)} − ${fmt(p)} = ${dd} → ${o[ok]}.<br>${mulCol(a,b)}`}},
+  minmax(){if(Math.random()<.5){const a=R(31,89),T=R(30,90)*100;const k=Math.floor(T/a)+1;return {t:'fill',q:`Jaka jest najmniejsza liczba naturalna, przez którą trzeba pomnożyć ${a}, aby otrzymać liczbę większą od ${fmt(T)}? []`,ans:[k],why:`${a} · ${k-1} = ${fmt(a*(k-1))} – jeszcze nie więcej niż ${fmt(T)}. ${a} · ${k} = ${fmt(a*k)} – już więcej. Odpowiedź: ${k}.`}}
+    const a=R(21,49),T=R(10,30)*100+pick([0,50]);const k=Math.ceil(T/a)-1;return {t:'fill',q:`Jaka jest największa liczba naturalna, którą trzeba pomnożyć przez ${a}, aby otrzymać liczbę mniejszą od ${fmt(T)}? []`,ans:[k],why:`${a} · ${k} = ${fmt(a*k)} – mniej niż ${fmt(T)}. ${a} · ${k+1} = ${fmt(a*(k+1))} – już nie. Odpowiedź: ${k}.`}},
+  diffres(){const a=R(1,9)*100+R(1,9),b=R(11,99);const forms=shuffle([[a*10,b*100],[a*100,b],[a*100,b*10],[a,b*100],[a*10,b*10],[a,b*1000]]).slice(0,4);
+    const vals=forms.map(([x,y])=>x*y),n=new Set(vals).size;const o=['jeden','dwa','trzy','cztery'];
+    return {t:'choice',keep:true,q:`Ile różnych wyników otrzymasz? ${forms.map(([x,y])=>`${fmt(x)} · ${fmt(y)}`).join(';  ')}`,opts:o,okIdx:n-1,why:`Wszędzie mnożymy ${a} · ${b} = ${fmt(a*b)}, różnią się tylko liczbą zer na końcu: ${forms.map(([x,y])=>`${zerosEnd(x)+zerosEnd(y)-zerosEnd(a)-zerosEnd(b)}`).join(', ')}. Różnych wyników: ${n}.`}},
+ },
+ dz:{
+  basic(){let d,q;do{d=R(3,9);q=num(pick([2,3]))}while(!noZero(q)||+String(q*d)[0]<d);return divItem(q*d+R(0,d-1),d)},
+  first(){let d,q,a;do{d=R(4,9);q=num(pick([2,3]));a=q*d+R(0,d-1)}while(!noZero(q)||+String(a)[0]>=d);return divItem(a,d,'<br>Pierwsza cyfra jest mniejsza od dzielnika, więc zaczynamy od dwóch cyfr – wynik ma o jedną cyfrę mniej.')},
+  zero(){let d,q;do{d=R(3,9);q=num(pick([3,4]))}while(!/0/.test(String(q).slice(1)));return divItem(q*d+R(0,d-1),d,'<br>Pamiętaj o zerze w wyniku! Gdy liczba jest mniejsza od dzielnika, piszemy w wyniku 0.')},
+  big(){let d,q;do{d=R(3,9);q=num(4)}while(String(q).split('0').length>2);return divItem(q*d+R(0,d-1),d)},
+  err(){let d,q;do{d=R(3,9);q=num(3)}while(!/0/.test(String(q).slice(1)));const r=R(0,d-1),a=q*d+r,w=parseInt(String(q).replace(/0/g,''),10);
+    const o=[...new Set([`${q} r ${r}`,`${w} r ${r}`,`${q+1} r ${r}`,`${q} r ${r+1}`])];
+    return {t:'choice',q:`Ile to jest ${fmt(a)} : ${d}?`,opts:o,why:`${divSteps(a,d)}<br>Częsty błąd: zgubić 0 w wyniku (wychodzi wtedy ${w}). Sprawdź mnożeniem: ${w} · ${d} = ${w*d} – za mało!`}},
+  check(){let d,q;do{d=R(3,9);q=num(3)}while(!noZero(q));const r=R(0,d-1),a=q*d+r,ok=Math.random()<.45;const kq=ok?q:q+pick([-1,1,10]);const k=kq*d+r;
+    return {t:'choice',keep:true,q:`Ola obliczyła: ${fmt(a)} : ${d} = ${kq} r ${r}. Sprawdź mnożeniem. Czy to dobry wynik?`,opts:[`Tak, bo ${kq} · ${d} + ${r} = ${fmt(a)}`,`Nie, bo ${kq} · ${d} + ${r} = ${fmt(k===a?a+d:k)}`],okIdx:ok?0:1,why:`Sprawdzamy: wynik · dzielnik + reszta. ${kq} · ${d} = ${fmt(kq*d)}, + ${r} = ${fmt(k)}. ${ok?'Wychodzi dokładnie '+fmt(a)+' – dobrze.':`Powinno wyjść ${fmt(a)}, więc wynik jest zły. Poprawnie: ${q} r ${r}.`}`}},
+  words(){if(Math.random()<.5){const d=R(3,9),q=R(10000,99999),a=q*d;return {t:'fill',big:1,q:`Znajdź liczbę ${W1[d]} razy mniejszą niż ${words(a)}. []`,ans:[q],why:`„${cap(W1[d])} razy mniejsza” – dzielimy: ${fmt(a)} : ${d} = ${fmt(q)}.<br>${divSteps(a,d)}`}}
+    const d=R(3,9);let q;do{q=R(100,999)*1000+R(1,99)}while(false);const a=q*d;return {t:'fill',big:1,q:`Podziel przez ${W1[d]} liczbę ${words(a)}. []`,ans:[q],why:`${words(a)} = ${fmt(a)}. ${fmt(a)} : ${d} = ${fmt(q)}.<br>${divSteps(a,d)}`}},
+  tf(){const d=R(3,9),a=R(1000,9999),r=a%d,v=pick(['div','rem','same']);
+    if(v==='div'){const A=Math.random()<.5?a-r:a;const ok=A%d===0;return {t:'choice',keep:true,q:`Prawda czy fałsz? Liczba ${fmt(A)} jest podzielna przez ${d}.`,opts:['Prawda','Fałsz'],okIdx:ok?0:1,why:`${divSteps(A,d)} ${ok?'Reszta 0 – podzielna.':'Jest reszta – nie jest podzielna.'}`}}
+    if(v==='rem'){const g=Math.random()<.5?r:(r+1)%d;return {t:'choice',keep:true,q:`Prawda czy fałsz? Reszta z dzielenia ${fmt(a)} przez ${d} jest równa ${g}.`,opts:['Prawda','Fałsz'],okIdx:g===r?0:1,why:`${divSteps(a,d)}`}}
+    const b=R(1000,9999);return {t:'choice',keep:true,q:`Prawda czy fałsz? Reszty z dzielenia liczb ${fmt(a)} i ${fmt(b)} przez ${d} są takie same.`,opts:['Prawda','Fałsz'],okIdx:a%d===b%d?0:1,why:`${fmt(a)} : ${d} = ${Math.floor(a/d)} r ${a%d}, ${fmt(b)} : ${d} = ${Math.floor(b/d)} r ${b%d}.`}},
+  digit(){let d,q;do{d=R(3,9);q=num(4)}while(false);const a=q*d,pos=pick([['dziesiątek',1],['setek',2]]);const ans=dig(q,pos[1]);
+    return {t:'fill',big:1,q:`Jaka jest cyfra ${pos[0]} ilorazu ${fmt(a)} : ${d}? []`,ans:[ans],why:`${fmt(a)} : ${d} = ${q}. Cyfra ${pos[0]}: ${ans}.<br>${divSteps(a,d)}`}},
+  text(){const v=pick(['pack','rate','note']);
+    if(v==='pack'){const k=R(4,9),n=R(1000,4999);return {t:'fill',q:`Fabryka wyprodukowała ${fmt(n)} baterii i pakuje je po ${k} sztuk. Ile najwięcej pełnych paczek może przygotować? []`,ans:[Math.floor(n/k)],why:`${fmt(n)} : ${k} = ${Math.floor(n/k)} r ${n%k}. Pełnych paczek: ${Math.floor(n/k)}${n%k?` (zostanie ${n%k} baterii – za mało na paczkę)`:''}.<br>${divSteps(n,k)}`}}
+    if(v==='rate'){const k=pick([4,6,8,9]),q=R(300,999),n=q*k;return {t:'fill',q:`Komplet mebli kosztował ${fmt(n)} zł. Kupiono go, płacąc w ${k} równych ratach. Ile wynosiła jedna rata? [] zł`,ans:[q],why:`${fmt(n)} : ${k} = ${q} zł.<br>${divSteps(n,k)}`}}
+    const k=R(4,9),q=R(20,60),n=q*k;return {t:'fill',q:`Do sklepiku przywieziono ${n} zeszytów zapakowanych w ${k} jednakowych paczek. Ile zeszytów jest w jednej paczce? []`,ans:[q],why:`${n} : ${k} = ${q}.<br>${divSteps(n,k)}`}},
+ },
+ zad:{
+  prizes(){const n1=R(15,40),p1=R(8,19),n2=R(10,25),p2=R(21,45);return {t:'fill',q:`Na nagrody kupiono ${n1} długopisów po ${p1} zł i ${n2} piórników po ${p2} zł. Ile kosztowały nagrody? [] zł`,ans:[n1*p1+n2*p2],why:`Długopisy: ${n1} · ${p1} = ${n1*p1} zł. Piórniki: ${n2} · ${p2} = ${n2*p2} zł. Razem: ${n1*p1} + ${n2*p2} = ${fmt(n1*p1+n2*p2)} zł.`}},
+  chairs(){const t=R(2,5),T=R(200,450),c=R(4,9),C=R(90,250),B=t*T+c*C;return {t:'fill',q:`Właściciel restauracji kupił ${t} ${form(t,['stół','stoły','stołów'])} i ${c} ${form(c,['krzesło','krzesła','krzeseł'])}. Rachunek wyniósł ${fmt(B)} zł. Jeden stół kosztował ${T} zł. Ile kosztowało jedno krzesło? [] zł`,ans:[C],why:`Stoły: ${t} · ${T} = ${t*T} zł. Na krzesła zostało ${fmt(B)} − ${t*T} = ${fmt(c*C)} zł. Jedno krzesło: ${fmt(c*C)} : ${c} = ${C} zł.`}},
+  washer(){const F=R(20,60)*10,n=pick([6,10,12]),k=R(50,120);return {t:'fill',q:`Pierwsza wpłata za pralkę wynosi ${F} zł. Resztę trzeba spłacić w ${n} ratach po ${k} zł. Ile kosztuje pralka? [] zł`,ans:[F+n*k],why:`Raty: ${n} · ${k} = ${n*k} zł. Razem z pierwszą wpłatą: ${F} + ${n*k} = ${fmt(F+n*k)} zł.`}},
+  crates(){const n=pick([6,8,12,15]),k=R(12,25),e=R(2,4),W=n*(k+e);return {t:'fill',q:`${n} jednakowych skrzynek ze śliwkami waży razem ${W} kg. W każdej skrzynce jest ${k} kg śliwek. Ile waży pusta skrzynka? [] kg`,ans:[e],why:`Jedna pełna skrzynka: ${W} : ${n} = ${k+e} kg. Pusta: ${k+e} − ${k} = ${e} kg. (Albo: same śliwki ${n} · ${k} = ${n*k} kg, skrzynki ${W} − ${n*k} = ${n*e} kg, jedna ${n*e} : ${n} = ${e} kg.)`}},
+  screws(){const n=R(220,480),g=200*25+(n-200)*19;return {t:'fill',q:`Śruby: przy zakupie 200 sztuk lub mniej płacisz 25 gr za sztukę. Przy większym zakupie za 201. i każdą następną płacisz tylko 19 gr. Ile zapłacisz za ${n} śrub? [] zł [] gr`,ans:[Math.floor(g/100),g%100],why:`Pierwsze 200 śrub: 200 · 25 gr = 5000 gr = 50 zł. Pozostałe ${n-200}: ${n-200} · 19 gr = ${(n-200)*19} gr. Razem ${g} gr = ${Math.floor(g/100)} zł ${g%100} gr.`}},
+  echo(){const t=pick([2,4,6,8]),s=1460;return {t:'fill',q:`Dźwięk w wodzie morskiej pokonuje ${s} m w sekundę. Sygnał z łodzi odbił się od dna i wrócił po ${t} sekundach. W jakiej odległości od dna jest łódź? [] m`,ans:[s*t/2],why:`W ${t} s dźwięk przebył ${s} · ${t} = ${fmt(s*t)} m – ale to droga <b>tam i z powrotem</b>. Do dna: ${fmt(s*t)} : 2 = ${fmt(s*t/2)} m.`}},
+  cinema(){const a=R(80,140),b=R(80,140),c=R(80,140),p=pick([12,15,18,20]);return {t:'fill',q:`W kinie są trzy sale. Na seansie w sali 1 było ${a} widzów, w sali 2 – ${b}, w sali 3 – ${c}. Bilet kosztuje ${p} zł. Ile pieniędzy wpłynęło do kasy? [] zł`,ans:[(a+b+c)*p],why:`Widzów razem: ${a} + ${b} + ${c} = ${a+b+c}. ${a+b+c} · ${p} = ${fmt((a+b+c)*p)} zł.`}},
+  hall(){const A=R(280,350),B=R(150,200),D=R(80,99),bal=R(30,50),l=R(20,40),N=A+2*B+D+bal+l;return {t:'fill',q:`Na widowni filharmonii jest ${N} miejsc. W sektorze A jest ${A} miejsc, w sektorze B i w sektorze C jest po ${B} miejsc, w sektorze D – ${D}, a na balkonie ${bal}. Ile miejsc jest w loży? []`,ans:[l],why:`Sektory B i C: 2 · ${B} = ${2*B}. Wszystkie bez loży: ${A} + ${2*B} + ${D} + ${bal} = ${N-l}. Loża: ${N} − ${N-l} = ${l}.`}},
+  order(){const v=pick(['a','b','c']);
+    if(v==='a'){const a=R(1000,3000),b=R(3,6),c=R(2,4),d=R(500,1500);if(a*b<=c*d)return G.zad.order();return {t:'fill',big:1,q:`Oblicz: ${a} · ${b} − ${c} · ${d} = []`,ans:[a*b-c*d],why:`Najpierw mnożenie: ${a} · ${b} = ${fmt(a*b)}, ${c} · ${d} = ${fmt(c*d)}. Potem odejmowanie: ${fmt(a*b)} − ${fmt(c*d)} = ${fmt(a*b-c*d)}.`}}
+    if(v==='b'){const d=R(3,9),q=R(100,999),m=R(11,79);return {t:'fill',big:1,q:`Oblicz: ${fmt(q*d)} : ${d} · ${m} = []`,ans:[q*m],why:`Dzielenie i mnożenie wykonujemy po kolei od lewej: ${fmt(q*d)} : ${d} = ${q}, potem ${q} · ${m} = ${fmt(q*m)}.`}}
+    const n=R(11,39),a=R(2000,4999),b=R(1000,a-500),m=R(11,19);return {t:'fill',big:1,q:`Oblicz: ${n}² + ${m} · (${a} − ${b}) = []`,ans:[n*n+m*(a-b)],why:`Nawias: ${a} − ${b} = ${a-b}. Potęga: ${n}² = ${n*n}. Mnożenie: ${m} · ${a-b} = ${fmt(m*(a-b))}. Dodawanie: ${n*n} + ${fmt(m*(a-b))} = ${fmt(n*n+m*(a-b))}.`}},
+  ops(){const v=pick(['more','less','times','div']);
+    if(v==='more'){const a=R(100000,299999),b=R(101,999);return {t:'fill',big:1,q:`Jaka liczba jest o ${b} większa od liczby ${fmt(a)}? []`,ans:[a+b],why:`„O … większa” – dodaję: ${fmt(a)} + ${b} = ${fmt(a+b)}.`}}
+    if(v==='less'){const a=R(100000,299999),b=R(10000,30000);return {t:'fill',big:1,q:`Jaka liczba jest o ${fmt(b)} mniejsza od liczby ${fmt(a)}? []`,ans:[a-b],why:`„O … mniejsza” – odejmuję: ${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}.`}}
+    if(v==='times'){const a=R(1000,2999),k=R(3,7);return {t:'fill',q:`Jaka liczba jest ${k} razy większa od liczby ${a}? []`,ans:[a*k],why:`„${k} razy większa” – mnożę: ${a} · ${k} = ${fmt(a*k)}.`}}
+    const k=R(3,7),q=R(2000,6999);return {t:'fill',q:`Jaka liczba jest ${k} razy mniejsza od liczby ${fmt(q*k)}? []`,ans:[q],why:`„${k} razy mniejsza” – dzielę: ${fmt(q*k)} : ${k} = ${q}.`}},
+  hund(){if(Math.random()<.5){const a=R(1000,4999),b=R(1000,4999),s=a+b;return {t:'fill',q:`Jaka jest cyfra setek w liczbie równej sumie ${a} + ${b}? []`,ans:[dig(s,2)],why:`${a} + ${b} = ${fmt(s)} → cyfra setek: ${dig(s,2)}.<br>${column([a,b],'+',s)}`}}
+    const a=R(10000,15000),b=R(5000,9999),r=a-b;return {t:'fill',q:`Jaka jest cyfra setek w liczbie równej różnicy ${fmt(a)} − ${b}? []`,ans:[dig(r,2)],why:`${fmt(a)} − ${b} = ${r} → cyfra setek: ${dig(r,2)}.<br>${column([a,b],'−',r)}`}},
+  shop(){const it=[['kask',157],['rolki',239],['piłka',200]];const v=pick(['two','three','robot']);
+    if(v==='robot'){const w=R(200,300),c=R(100,199)*3+((3-w%3)%3);return {t:'fill',q:`Za robotę mechanikowi należy się ${w} zł, a za części ${c} zł. Klient mówi: „Poprzednio zapłaciłem 3 razy mniej”. Ile zapłacił poprzednio? [] zł`,ans:[(w+c)/3],why:`Teraz: ${w} + ${c} = ${w+c} zł. 3 razy mniej → dzielę: ${w+c} : 3 = ${(w+c)/3} zł.`}}
+    if(v==='two'){const [x,y]=shuffle(it).slice(0,2),n=R(2,3);return {t:'fill',q:`W sklepie: kask 157 zł, rolki 239 zł, piłka 200 zł. Ile trzeba zapłacić za ${n} ${x[0]==='rolki'?'pary rolek':x[0]==='kask'?'kaski':'piłki'} i ${y[0]==='rolki'?'rolki':y[0]==='kask'?'kask':'piłkę'}? [] zł`,ans:[n*x[1]+y[1]],why:`${n} · ${x[1]} = ${n*x[1]} zł, + ${y[1]} zł = ${n*x[1]+y[1]} zł.`}}
+    const m=R(600,1000);return {t:'fill',q:`Tata ma ${m} zł. Kupuje kask (157 zł), rolki (239 zł) i piłkę (200 zł). Ile pieniędzy mu zostanie? [] zł`,ans:[m-596],why:`Zakupy: 157 + 239 + 200 = 596 zł. Zostanie: ${m} − 596 = ${m-596} zł.`}},
+  years(){const b=R(1880,1920),a=R(100,116);return {t:'fill',q:`Pan Paweł urodził się w ${b} roku i przeżył ${a} lat. W którym roku zmarł? []`,ans:[b+a],why:`${b} + ${a} = ${b+a}.`}},
+  wosp(){const T=[[2021,210813830],[2022,224376706],[2023,243259387],[2024,281879118]];const [x,y]=shuffle(T).slice(0,2).sort((p,q)=>p[0]-q[0]);const [hi,lo]=x[1]>y[1]?[x,y]:[y,x];
+    return {t:'fill',big:1,pre:`<div class="ztab"><table class="mt"><thead><tr><th>rok</th><th>zebrana kwota</th></tr></thead><tbody>${T.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} zł</td></tr>`).join('')}</tbody></table></div>`,q:`O ile więcej pieniędzy zebrano w roku ${hi[0]} niż w roku ${lo[0]}? [] zł`,ans:[hi[1]-lo[1]],why:`${fmt(hi[1])} − ${fmt(lo[1])} = ${fmt(hi[1]-lo[1])} zł.`}},
+ },
+ szostka:{
+  ernest(){const E=R(60,200),k=R(2,9),before=E+k,start=before*4;const few=n=>n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14);
+    return {t:'fill',q:`Dziadek Ernest sprzedał w poniedziałek połowę wszystkich owiec, w środę połowę owiec, które mu zostały, a w piątek ${k} ${few(k)?'owce się zgubiły':'owiec się zgubiło'}. ${few(E)?`Zostały mu ${E} owce`:`Zostało mu ${E} owiec`}. Ile owiec miał na początku? []`,ans:[start],why:`Liczymy <b>od końca</b>, robiąc działania odwrotne:<br>przed piątkiem: ${E} + ${k} = ${before}<br>przed środą (sprzedał połowę, więc było 2 razy więcej): ${before} · 2 = ${before*2}<br>przed poniedziałkiem: ${before*2} · 2 = ${start}.<br>Sprawdzenie: ${start} → ${start/2} → ${before} → ${E} ✓`}},
+  sumo(){const s=R(130,190),d=R(10,60),b=s+d;const S=s+b;return {t:'fill',q:`Dwaj zawodnicy sumo ważą razem ${S} kg. Jeden jest o ${d} kg cięższy od drugiego. Ile waży każdy z nich? lżejszy: [] kg, cięższy: [] kg`,ans:[s,b],why:`Gdyby cięższy oddał nadwyżkę ${d} kg, obaj ważyliby po tyle samo: ${S} − ${d} = ${S-d}, ${S-d} : 2 = ${s} kg (lżejszy). Cięższy: ${s} + ${d} = ${b} kg. Sprawdzenie: ${s} + ${b} = ${S} ✓`}},
+  venn(){const N=R(500,800),both=R(80,150),a=both+R(100,200),b=both+R(100,200);if(a+b-both>N-20)return G.szostka.venn();return {t:'fill',q:`Każdego z ${N} uczniów zapytano: „Czy lubisz język polski?” i „Czy lubisz matematykę?”. Na pierwsze „tak” odpowiedziało ${a} uczniów, na drugie ${b}, a „tak” na oba pytania – ${both}. Ilu uczniów lubi matematykę, ale nie lubi polskiego? [] Ilu nie lubi ani matematyki, ani polskiego? []`,ans:[b-both,N-(a+b-both)],why:`Matematykę lubi ${b}, w tym ${both} lubi też polski → tylko matematykę: ${b} − ${both} = ${b-both}.<br>Lubi co najmniej jeden przedmiot: ${a} + ${b} − ${both} = ${a+b-both} (tych ${both} liczymy tylko raz!). Nie lubi żadnego: ${N} − ${a+b-both} = ${N-(a+b-both)}.`}},
+  donica(){const P=R(400,800),h=R(150,400),W=P+h;return {t:'fill',q:`Pusta donica waży ${P} dag. Wsypano do niej połowę ziemi z worka i waga pokazała ${W} dag. Potem dosypano resztę ziemi. Ile teraz waży donica z ziemią? [] dag`,ans:[W+h],why:`Połowa ziemi waży ${W} − ${P} = ${h} dag. Druga połowa waży tyle samo, więc: ${W} + ${h} = ${W+h} dag.`}},
+  krysia(){const s=pick([5,10,2]),L=pick([500,1000]);let w=1,v=s;while(v<=L){v*=3;w++}const seq=[];let t=s;for(let i=1;i<=w;i++){seq.push(t);t*=3}
+    return {t:'fill',q:`Krysia dostaje co tydzień ${L/100} zł kieszonkowego. Rodzice proponują: w pierwszym tygodniu ${s} gr, a w każdym następnym 3 razy więcej niż w poprzednim. W którym tygodniu Krysia pierwszy raz dostałaby więcej niż ${L/100} zł? []`,ans:[w],why:`Kolejne tygodnie (w groszach): ${seq.join(', ')}. ${L/100} zł = ${L} gr. Pierwszy raz więcej niż ${L} gr: ${seq[w-1]} gr w tygodniu ${w}. Krysia nie powinna odmawiać!`}},
+  zeros(){const pool=[20,30,40,50,60,80,25,15];const f=shuffle(pool).slice(0,R(3,4));const p=f.reduce((a,b)=>a*b,1),z=zerosEnd(p),core=f.map(x=>strip(x)[0]).reduce((a,b)=>a*b,1),zf=f.reduce((a,x)=>a+strip(x)[1],0);
+    return {t:'fill',q:`Ile zer jest na końcu liczby ${f.join(' · ')}? Spróbuj bez liczenia całego iloczynu. []`,ans:[z],why:`Zera z czynników: ${zf}. Bez zer: ${f.map(x=>strip(x)[0]).join(' · ')} = ${fmt(core)}${zerosEnd(core)?` – to też kończy się ${zerosEnd(core)} ${zerW(zerosEnd(core))} (bo 5 · liczba parzysta = 10)`:''}. Razem ${z} ${zerW(z)}: ${fmt(p)}.`}},
+  missing(){let a,b,s,pos,d;do{a=R(2000,6999);b=R(3000,7999);s=a+b;pos=R(0,3);d=dig(b,pos)}while(s<10000);const bs=String(b).split('');bs[3-pos]='■';
+    return {t:'fill',q:`W dodawaniu ${a} + ${bs.join('')} = ${fmt(s)} jedną cyfrę zamalowano (■). Jaka to cyfra? []`,ans:[d],why:`Brakujący składnik: ${fmt(s)} − ${a} = ${b}, więc pod ■ jest ${d}.`}},
+  digits(){const D=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,5).sort((x,y)=>y-x);let mx=0,mn=1e9,e1,e2;
+    const perm=(a,p=[])=>{if(!a.length){const t=p[0]*100+p[1]*10+p[2],u=p[3]*10+p[4],P=t*u;if(P>mx){mx=P;e1=`${t} · ${u}`}if(P<mn){mn=P;e2=`${t} · ${u}`}return}a.forEach((x,i)=>perm(a.filter((_,j)=>j!==i),p.concat(x)))};perm(D);
+    return {t:'fill',big:1,q:`Z cyfr ${D.join(', ')} (każda dokładnie raz) ułóż liczbę trzycyfrową i dwucyfrową tak, aby ich iloczyn był jak największy, a potem jak najmniejszy. Największy iloczyn: [] Najmniejszy iloczyn: []`,ans:[mx,mn],why:`Największy: dwie największe cyfry idą na <b>najwyższe miejsca obu liczb</b> (setki i dziesiątki): ${e1} = ${fmt(mx)}. Najmniejszy: najmniejsze cyfry na najwyższe miejsca: ${e2} = ${fmt(mn)}. Warto sprawdzić kilka ustawień – to zadanie na szóstkę!`}},
+  reverse(){if(Math.random()<.5){const A=R(100,999),p=R(100,400),q=R(100,500);return {t:'fill',q:`Liczbę A powiększono najpierw o ${p}, a potem jeszcze o ${q} i otrzymano ${fmt(A+p+q)}. Znajdź liczbę A. []`,ans:[A],why:`Cofamy się od końca: ${fmt(A+p+q)} − ${q} = ${A+p}, ${A+p} − ${p} = ${A}. Sprawdzenie: ${A} + ${p} + ${q} = ${fmt(A+p+q)} ✓`}}
+    const B=R(600,1500),p=R(100,250),q=R(100,250);return {t:'fill',q:`Liczbę B pomniejszono najpierw o ${p}, a potem jeszcze o ${q} i otrzymano ${B-p-q}. Znajdź liczbę B. []`,ans:[B],why:`Cofamy się – zamiast odejmować, dodajemy: ${B-p-q} + ${q} = ${B-p}, ${B-p} + ${p} = ${fmt(B)}.`}},
+  rem(){const d=R(4,9),r=R(1,d-1);if(Math.random()<.5){let n=100;while(n%d!==r)n++;return {t:'fill',q:`Znajdź najmniejszą liczbę trzycyfrową, która po podzieleniu przez ${d} daje resztę ${r}. []`,ans:[n],why:`100 : ${d} = ${Math.floor(100/d)} r ${100%d}. Szukam od 100 w górę pierwszej liczby z resztą ${r}: ${n} : ${d} = ${Math.floor(n/d)} r ${r}.`}}
+    let n=999;while(n%d!==r)n--;return {t:'fill',q:`Znajdź największą liczbę trzycyfrową, która po podzieleniu przez ${d} daje resztę ${r}. []`,ans:[n],why:`999 : ${d} = ${Math.floor(999/d)} r ${999%d}. Szukam od 999 w dół pierwszej liczby z resztą ${r}: ${n} : ${d} = ${Math.floor(n/d)} r ${r}.`}},
+  strings(){const k=R(8,15),m=pick([4,5]),L=R(25,45)*m,len0=k*L;
+    return {t:'fill',q:`Pani Maria miała dwa sznurki jednakowej długości. Jeden podzieliła na ${k} kawałków po ${L} cm, a drugi chce podzielić na ${m} równych kawałków. Jaką długość będzie miał każdy z nich? [] cm`,ans:[len0/m],why:`Długość sznurka: ${k} · ${L} = ${fmt(len0)} cm. Drugi sznurek: ${fmt(len0)} : ${m} = ${len0/m} cm.`}},
+  cons(){if(Math.random()<.5){return {t:'fill',big:1,q:`Oblicz iloczyn czterech kolejnych najmniejszych liczb dwucyfrowych. []`,ans:[17160],why:`Najmniejsze dwucyfrowe: 10, 11, 12, 13. 10 · 11 = 110, 110 · 12 = 1320, 1320 · 13 = 17 160.`}}
+    return {t:'fill',big:1,q:`Oblicz iloczyn trzech kolejnych najmniejszych liczb trzycyfrowych. []`,ans:[1030200],why:`100 · 101 · 102: 100 · 101 = 10 100, 10 100 · 102 = 1 030 200.`}},
+ },
+});
+
+/* ================= SPRAWDZIAN ================= */
+// tryby: 'day' – dużo zadań z tematów dnia, 'short' – po trochu, 'full' – sprawdzian próbny
+function buildTest(mode,topics){
+  const has=t=>!topics||topics.includes(t);
+  const P=(t,n)=>make(t,n),X=(t,arr)=>make(t,pick(arr));
+  const COLI='Oblicz sposobem pisemnym (cyfry wyniku wpisuj od prawej, nad kolumnami możesz zapisać przeniesienia).';
+  const SPEC=[
+    {tp:['dod'],ins:COLI,f:()=>[P('dod','two'),P('dod','diff'),P('dod','three')],s:()=>[P('dod','three')],x:()=>[X('dod',['two','diff']),P('dod','three')]},
+    {tp:['odj'],ins:COLI,f:()=>[P('odj','three'),P('odj','four'),P('odj','diff')],s:()=>[P('odj','four')],x:()=>[X('odj',['four','diff'])]},
+    {tp:['zera'],ins:COLI,f:()=>[P('zera','hund'),P('zera','thou'),P('zera','mid')],s:()=>[X('zera',['hund','thou','mid'])],x:()=>[X('zera',['thou','mid'])]},
+    {tp:['zera'],ins:'Zastąp okienko odpowiednią liczbą.',f:()=>[P('zera','cwc')],s:()=>[],x:()=>[]},
+    {tp:['spr'],ins:'Jaką liczbę należy wstawić w miejsce litery?',f:()=>shuffle(['x','y','z','w']).map(n=>P('spr',n)),s:()=>shuffle(['x','y','z','w']).slice(0,2).map(n=>P('spr',n)),x:()=>shuffle(['x','y','z','w']).slice(0,2).map(n=>P('spr',n))},
+    {tp:['spr'],ins:'Sprawdź wynik.',f:()=>[P('spr','kuba')],s:()=>[],x:()=>[]},
+    {tp:['slowa'],ins:'Oblicz.',f:()=>[P('slowa','diffW'),X('slowa',['lessW','minW']),X('slowa',['howW','moreW'])],s:()=>[X('slowa',['diffW','lessW','minW','howW'])],x:()=>[X('slowa',['diffW','minW','howW'])]},
+    {tp:['slowa'],ins:'Pomyśl i oblicz.',f:()=>[X('slowa',['digits','maxSum','smart'])],s:()=>[],x:()=>[]},
+    {tp:['tekst'],ins:'Rozwiąż zadanie.',f:()=>[X('tekst',['dress','more','ever','trails','arena','bike']),X('tekst',['border','years','names','game','cities'])],s:()=>[X('tekst',['ever','border','names','years'])],x:()=>[X('tekst',['border','names2','years','game'])]},
+    {tp:['mn1'],ins:COLI,f:()=>[P('mn1','col3'),P('mn1','col4'),P('mn1','col0'),P('mn1','swap')],s:()=>[X('mn1',['col4','col0'])],x:()=>[P('mn1','col3'),X('mn1',['col0','swap'])]},
+    {tp:['mn1'],ins:'Oblicz.',f:()=>[X('mn1',['words','times']),P('mn1','mental'),P('mn1','err')],s:()=>[],x:()=>[]},
+    {tp:['mz'],ins:'Oblicz.',f:()=>[P('mz','tens'),P('mz','col'),P('mz','both'),P('mz','zeros')],s:()=>[X('mz',['col','both'])],x:()=>[P('mz','tens'),X('mz',['col','both'])]},
+    {tp:['mz'],ins:'Rozwiąż zadanie.',f:()=>[P('mz','text')],s:()=>[],x:()=>[]},
+    {tp:['mw'],ins:'Oblicz sposobem pisemnym (w zeszycie) i wpisz wynik.',f:()=>[P('mw','dd'),P('mw','td'),P('mw','tt'),P('mw','ends'),P('mw','pow')],s:()=>[P('mw','td')],x:()=>[P('mw','td'),X('mw',['tt','ends'])]},
+    {tp:['mw'],ins:'Pomyśl i oblicz.',f:()=>[X('mw',['compare','diffres','err']),P('mw','minmax')],s:()=>[],x:()=>[X('mw',['compare','minmax','pow'])]},
+    {tp:['dz'],ins:'Oblicz sposobem pisemnym (w zeszycie). Wpisz wynik i resztę – jeśli reszty nie ma, wpisz 0.',f:()=>[P('dz','basic'),P('dz','first'),P('dz','zero'),P('dz','big')],s:()=>[X('dz',['basic','zero'])],x:()=>[P('dz','first'),P('dz','zero')]},
+    {tp:['dz'],ins:'Oblicz lub oceń.',f:()=>[X('dz',['err','check','tf']),X('dz',['words','digit']),P('dz','text')],s:()=>[],x:()=>[P('dz','text')]},
+    {tp:['zad'],ins:'Rozwiąż zadanie (obliczenia zrób w zeszycie).',f:()=>{const k=shuffle(Object.keys(G.zad)).slice(0,4);return k.map(n=>P('zad',n))},s:()=>[X('zad',['prizes','chairs','washer','crates','cinema'])],x:()=>[X('zad',['prizes','chairs','washer','crates','cinema','echo']),X('zad',['order','screws','hall'])]},
+    {tp:['szostka'],ins:'Zadanie na szóstkę – trudniejsze. Pomyśl spokojnie, obliczenia zrób w zeszycie.',f:()=>shuffle(Object.keys(G.szostka)).slice(0,3).map(n=>P('szostka',n)),s:()=>[],x:()=>[X('szostka',Object.keys(G.szostka))]},
+  ];
+  const fn=x=>mode==='day'?x.f:mode==='full'?x.x:x.s;
+  return SPEC.filter(x=>x.tp.some(has)).map(x=>({ins:x.ins,items:fn(x)()})).filter(x=>x.items.length);
+}
+const maxPts=it=>it.t==='choice'||it.t==='col'?1:it.ans.length;
+/* ================= OCENIANIE ================= */
+const GRADES={6:'celujący',5:'bardzo dobry',4:'dobry',3:'dostateczny',2:'dopuszczający',1:'niedostateczny'};
+const MSG={6:'Bezbłędnie! Jesteś gotowa na sprawdzian.',5:'Świetnie! Popraw drobne błędy i będzie szóstka.',4:'Dobrze. Przejrzyj błędy i poćwicz słabsze tematy.',3:'Nieźle, ale warto jeszcze potrenować.',2:'Wróć do powtórki tematów z błędami.',1:'Przeczytaj powtórkę i spróbuj jeszcze raz.'};
+const DEF_SCALE={6:100,5:90,4:80,3:70,2:60};
+function getScale(){const s=store('m8-scale');return s&&s[2]!=null?s:{...DEF_SCALE}}
+function gradeFor(pct){const s=getScale();for(const g of [6,5,4,3,2]) if(pct>=s[g]-1e-9) return g;return 1}
+
+/* ================= STATYSTYKI ================= */
+function stats(){return store('m8-stats')||{}}
+function addStat(topic,ok){const s=stats();s[topic]=s[topic]||{ok:0,n:0};s[topic].n++;if(ok)s[topic].ok++;store('m8-stats',s)}
+function acc(topic){const s=stats()[topic];return s&&s.n?s.ok/s.n:null}
+function weakTopics(){return TOPICS.map(t=>({id:t.id,a:acc(t.id),n:(stats()[t.id]||{}).n||0})).filter(x=>x.n>=4&&x.a<0.8).sort((a,b)=>a.a-b.a)}
+
+/* ================= PLAN ================= */
+const PLAN=[
+ {label:'Dzień 1',topics:['dod','odj','zera'],what:'Powtórka z kartkówki: dodawanie i odejmowanie w słupku, pożyczanie i zera (500 − 286, 8003 − 4457).'},
+ {label:'Dzień 2',topics:['spr','slowa','tekst'],what:'Litery x, y, z, w, sprawdzanie wyniku, liczby zapisane słowami i zadania tekstowe z dodawaniem i odejmowaniem.'},
+ {label:'Dzień 3',topics:['mn1','mz'],what:'Mnożenie w słupku przez liczbę jednocyfrową (219 · 4) i przez liczby z zerami na końcu (524 · 700, 50 · 40).'},
+ {label:'Dzień 4',topics:['mw'],what:'Mnożenie przez liczby dwu- i trzycyfrowe (173 · 24, 1294 · 306), potęgi, porównywanie iloczynów.'},
+ {label:'Dzień 5',topics:['dz'],what:'Dzielenie pisemne z resztą (958 : 4 = 239 r 2), zero w wyniku (7219 : 6 = 1203 r 1), sprawdzanie mnożeniem.'},
+ {label:'Dzień 6',topics:['zad','szostka'],what:'Zadania tekstowe ze wszystkimi działaniami, kolejność działań i zadania na szóstkę.'},
+ {label:'Przed sprawdzianem',topics:[],what:'Sprawdzian próbny z całego działu (45 minut) z zadaniem na szóstkę, potem poprawa błędów.'},
+];
+function planState(){return store('m9-plan')||{}}
+
+/* ================= STAN ================= */
+const S={view:'plan',topic:'dod',test:null,train:null,lastResult:null};
+const main=document.getElementById('main');
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  if(S.view==='testrun'){if(b.dataset.v==='test')return;if(!confirm('Przerwać sprawdzian? Odpowiedzi nie zostaną zapisane.'))return}
+  if(S.view==='testrun'){stopClock();S.test=null}
+  go(b.dataset.v)});
+function go(v){S.view=v;const navV=(v==='testrun'||v==='result')?'test':v==='trainrun'?'train':v;
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===navV));render();window.scrollTo({top:0})}
+function render(){({plan:renderPlan,learn:renderLearn,train:renderTrainSetup,trainrun:renderTrain,test:renderTestSetup,testrun:renderTest,results:renderResults,result:renderResult})[S.view]()}
+
+/* ---------- PLAN ---------- */
+function renderPlan(){
+  const ps=planState();const today=PLAN.findIndex((_,i)=>!ps[i]);const weak=weakTopics();
+  main.innerHTML=`<section class="panel">
+    <h2>7 dni do sprawdzianu</h2>
+    <p>Codziennie: przeczytaj powtórkę tematów dnia (przykłady z podręcznika), zrób trening dnia (10 pytań z wyjaśnieniem po każdej odpowiedzi) i sprawdzian dnia – zadania z dzisiejszych tematów i trochę powtórki. Słupki dodawania, odejmowania i mnożenia przez jednocyfrową wpisujesz jak w zeszycie: cyfry wyniku <b>od prawej</b>. Mnożenie przez większe liczby i dzielenie licz w zeszycie i wpisz wynik. Na koniec zrób sprawdzian próbny. Liczby losują się za każdym razem od nowa.</p>
+    ${weak.length?`<div class="weak"><b>Do poprawy:</b><ul>${weak.slice(0,3).map(w=>`<li>${tname(w.id)} – ${Math.round(w.a*100)}% dobrych odpowiedzi <button class="btn ghost small" data-tw="${w.id}">Poćwicz</button></li>`).join('')}</ul></div>`:''}
+  </section>
+  <section class="panel zesz"><h2>Pułapki i odpowiedzi do podręcznika</h2>
+    <p>Najczęstsze błędy w tym dziale: odejmowanie „mniejszej cyfry od większej” zamiast pożyczania, zera w odjemnej (500 − 286), zapomniane przeniesienie przy mnożeniu, drugi wiersz mnożenia bez przesunięcia, zgubione 0 w wyniku dzielenia (1203, a nie 123), mylenie zer (50 · 40 = 2000) i echo „tam i z powrotem”.</p>
+    <div class="row"><button class="btn" id="zesz">Poćwicz pułapki (12 pytań)</button></div>
+    <details class="keyd"><summary>Odpowiedzi do zadań z podręcznika (dla rodzica)</summary>${KEY.map(([h,rows])=>`<h3>${h}</h3><div class="ztab"><table><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`).join('')}</details>
+  </section>
+  <div class="days">${PLAN.map((d,i)=>`<article class="day ${i===today?'today':''}">
+    <div class="dn">${d.label}${ps[i]?`<span class="done" title="ocena ze sprawdzianu próbnego">${ps[i]}</span>`:''}</div>
+    <div class="what">${d.what}</div>
+    ${d.topics.length?`<div class="tl">Powtórka: ${d.topics.map(t=>`<button class="link" data-learn="${t}">${tname(t)}</button>`).join(', ')}</div>`:''}
+    <div class="row">${d.topics.length?`<button class="btn small ghost" data-dtrain="${i}">Trening dnia</button>`:`<button class="btn small ghost" data-dfix="1">Popraw stare błędy</button>`}<button class="btn small" data-dtest="${i}">${d.topics.length?'Sprawdzian dnia':'Sprawdzian próbny (45 min)'}</button></div>
+  </article>`).join('')}</div>`;
+  main.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{S.topic=b.dataset.learn;go('learn')});
+  main.querySelectorAll('[data-dtrain]').forEach(b=>b.onclick=()=>startTrain(PLAN[+b.dataset.dtrain].topics,10,'Trening: '+PLAN[+b.dataset.dtrain].label));
+  main.querySelectorAll('[data-dtest]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dtest,last=i===PLAN.length-1;startTest(i,last?45*60:0,last?'full':'day',last?null:PLAN.slice(0,i+1).flatMap(d=>d.topics))});
+  main.querySelectorAll('[data-tw]').forEach(b=>b.onclick=()=>startTrain([b.dataset.tw],10,tname(b.dataset.tw)));
+  main.querySelectorAll('[data-dfix]').forEach(b=>b.onclick=()=>startWeakTrain());
+  document.getElementById('zesz').onclick=startZeszyt;
+}
+
+/* ---------- POWTÓRKA ---------- */
+const CW=`<h3>Wypróbuj – policz w zeszycie i sprawdź</h3><div class="bars" id="cw"></div>`;
+const NOTES={
+dod:`<h2>Dodawanie pisemne</h2>
+<p>Gdy liczby są duże, liczymy <b>w słupku</b>.</p>
+<div class="key"><span class="k">1.</span><span>Podpisz liczby <b>od prawej</b>: jedności pod jednościami, dziesiątki pod dziesiątkami, setki pod setkami.</span><span class="k">2.</span><span>Dodawaj <b>od prawej</b>: najpierw jedności, potem dziesiątki, setki, tysiące.</span><span class="k">3.</span><span>Gdy w kolumnie wyjdzie 10 lub więcej, zapisz cyfrę jedności, a <b>1 przenieś</b> (napisz małą jedynkę nad następną kolumną).</span></div>
+<div class="ex"><span class="colw"><span>  1347
++  421</span><span class="cr">  1768</span></span></div>
+<p>jedności: 7 + 1 = 8 · dziesiątki: 4 + 2 = 6 · setki: 3 + 4 = 7 · tysiące: 1 + 0 = 1</p>
+<h3><span class="hl-o">Z przeniesieniem</span></h3>
+<div class="ex"><span class="colw"><span>   ¹
+  427
++ 235</span><span class="cr">  662</span></span></div>
+<p>jedności: 7 + 5 = <b>12</b> → piszę 2, <b>1 przenoszę</b> · dziesiątki: 1 + 2 + 3 = 6 · setki: 4 + 2 = 6</p>
+<div class="ex"><span class="colw"><span>  ¹¹
+ 1243
++ 786</span><span class="cr"> 2029</span></span>     <span class="colw"><span>  ¹²
+  328
+  457
++  16</span><span class="cr">  801</span></span></div>
+<p>Przy trzech liczbach przeniesienie może być nawet <b>2</b> (8 + 7 + 6 = 21 → piszę 1, przenoszę 2).</p>
+<div class="trap"><b>Pułapki:</b> liczby o różnej długości podpisuj od prawej (5609 + 17 025 + 156 – jedności pod jednościami!). Nie zapominaj o przeniesionej jedynce – zapisuj ją małą cyfrą nad kolumną.</div>
+${CW}`,
+odj:`<h2>Odejmowanie pisemne</h2>
+<div class="key"><span class="k">1.</span><span>Większą liczbę piszemy <b>na górze</b>, mniejszą pod nią – podpisane od prawej.</span><span class="k">2.</span><span>Odejmujemy <b>od prawej</b>: jedności, dziesiątki, setki…</span><span class="k">3.</span><span>Gdy górna cyfra jest za mała, <b>pożyczamy</b> 1 z kolumny obok: górna cyfra rośnie o 10, a cyfra obok maleje o 1.</span></div>
+<div class="ex"><span class="colw"><span>  458
+− 134</span><span class="cr">  324</span></span></div>
+<h3><span class="hl-o">Z pożyczaniem</span></h3>
+<div class="ex"><span class="colw"><span>     ² ¹²
+  3  3  2
+− 2  1  6</span><span class="cr">  1  1  6</span></span></div>
+<p>jedności: 2 &lt; 6, więc 3 dziesiątki i 2 jedności to 2 dziesiątki i <b>12 jedności</b>: 12 − 6 = 6 · dziesiątki: 2 − 1 = 1 · setki: 3 − 2 = 1</p>
+<div class="ex"><span class="colw"><span>  ⁴ ¹³ ¹⁷
+  5  4  7
+− 3  9  8</span><span class="cr">  1  4  9</span></span></div>
+<p>Czasem pożyczamy <b>dwa razy</b>: 17 − 8 = 9, potem 13 − 9 = 4, na końcu 4 − 3 = 1.</p>
+<div class="trap"><b>Najczęstszy błąd:</b> odejmowanie mniejszej cyfry od większej w każdej kolumnie (np. w 332 − 216 policzyć 6 − 2 = 4). Tak nie wolno! Zawsze <b>górna minus dolna</b>, a gdy się nie da – pożycz. Drugi błąd: zapomnieć, że cyfra, która oddała jedynkę, jest o 1 mniejsza.</div>
+<p><b>Sprawdzenie:</b> wynik + to, co odjęliśmy = liczba na górze. 116 + 216 = 332 ✓</p>
+${CW}`,
+zera:`<h2>Odejmowanie, gdy są zera</h2>
+<p>Z zera nie da się pożyczyć – wtedy pożyczamy z dalszej kolumny, a <b>zero zmienia się w 9</b>.</p>
+<div class="key"><span class="k">500</span><span>5 setek = 4 setki i 10 dziesiątek = <b>4 setki, 9 dziesiątek i 10 jedności</b></span><span class="k">704</span><span>7 setek i 4 jedności = <b>6 setek, 9 dziesiątek i 14 jedności</b></span></div>
+<div class="ex"><span class="colw"><span>  ⁴  ⁹ ¹⁰
+  5  0  0
+− 2  8  6</span><span class="cr">  2  1  4</span></span>     <span class="colw"><span>  ⁶  ⁹ ¹⁴
+  7  0  4
+− 4  5  8</span><span class="cr">  2  4  6</span></span></div>
+<div class="ex"><span class="colw"><span>  ⁷  ⁹  ⁹ ¹³
+  8  0  0  3
+− 4  4  5  7</span><span class="cr">  3  5  4  6</span></span></div>
+<p>8003 − 4457: jedności 3 &lt; 7 – sąsiad to 0, następny też 0, pożyczamy aż z tysięcy: 8 → 7, oba zera → 9, a 3 → 13. Teraz 13 − 7 = 6, 9 − 5 = 4, 9 − 4 = 5, 7 − 4 = 3.</p>
+<div class="trap"><b>Pułapka:</b> 500 − 286 to nie 386 i nie 324! Sprawdź dodawaniem: 214 + 286 = 500 ✓.</div>
+${CW}`,
+spr:`<h2>Sprawdzanie wyniku i brakujące liczby</h2>
+<h3><span class="hl-o">Odejmowanie sprawdzamy dodawaniem</span></h3>
+<div class="ex">7205 − 38 = 7167 → sprawdzam: 7167 + 38 = 7205 ✓</div>
+<h3><span class="hl-c">Dodawanie sprawdzamy odejmowaniem</span></h3>
+<div class="ex">1347 + 421 = 1768 → sprawdzam: 1768 − 421 = 1347 ✓</div>
+<h3><span class="hl-p">Jaką liczbę wstawić w miejsce litery?</span></h3>
+<div class="key"><span class="k">x + 645 = 1238</span><span>brakuje składnika → <b>odejmuję</b>: x = 1238 − 645 = 593</span>
+<span class="k">572 + y = 5723</span><span>y = 5723 − 572 = 5151</span>
+<span class="k">z − 273 = 3421</span><span>z jest większe → <b>dodaję</b>: z = 3421 + 273 = 3694</span>
+<span class="k">6253 − w = 927</span><span>w = 6253 − 927 = 5326</span></div>
+<div class="trap"><b>Zawsze sprawdź:</b> wstaw swój wynik zamiast litery i policz. 593 + 645 = 1238 ✓</div>`,
+slowa:`<h2>Liczby słowami i sprytne liczenie</h2>
+<h3><span class="hl-o">Najpierw zapisz cyframi</span></h3>
+<div class="ex">sześćset czterdzieści sześć tysięcy czterysta jeden = 646 401<br>pięćdziesiąt sześć tysięcy trzysta = 56 300<br>646 401 − 56 300 = 590 101</div>
+<p>„tysięcy” – to, co przed tym słowem, idzie w grupę tysięcy; potem zawsze <b>trzy cyfry</b> (czterysta jeden → 401, trzysta → 300).</p>
+<div class="key"><span class="k">„o … większa”</span><span>dodaję</span><span class="k">„o … mniejsza”</span><span>odejmuję</span><span class="k">„o ile …?”</span><span>odejmuję: większa − mniejsza</span><span class="k">„różnica”</span><span>wynik odejmowania</span><span class="k">„suma”</span><span>wynik dodawania</span></div>
+<h3><span class="hl-c">Najmniejsze i największe liczby</span></h3>
+<p>Najmniejsza liczba pięciocyfrowa: <b>10 000</b>. Największa czterocyfrowa: <b>9999</b>. 999 + 9999 + 99 999 = 110 997.</p>
+<p>Czy suma liczby trzycyfrowej i czterocyfrowej może być sześciocyfrowa? <b>Nie</b> – nawet 999 + 9999 = 10 998 ma pięć cyfr.</p>
+<h3><span class="hl-p">Sprytnie</span></h3>
+<div class="ex">99 + 999 + 9999 = 100 + 1000 + 10 000 − 3 = 11 097<br>998 + 9997 + 9995 = 1000 + 10 000 + 10 000 − 10 = 20 990</div>
+<h3>Cyfry 0, 2, 5, 7, 8 – trzycyfrowa + dwucyfrowa</h3>
+<p>Największa suma: duże cyfry na wysokich miejscach – 872 + 50 = <b>922</b>. Najmniejsza: 207 + 58 = <b>265</b> (liczba nie może zaczynać się od 0).</p>`,
+tekst:`<h2>Zadania tekstowe</h2>
+<div class="key"><span class="k">razem, łącznie</span><span>dodaję</span><span class="k">zostało, o ile więcej, o ile dłuższa</span><span>odejmuję</span></div>
+<h3><span class="hl-o">Z podręcznika</span></h3>
+<ul>
+<li><b>Mount Everest</b> mierzony od dna Rowu Mariańskiego: jedno nad, drugie pod poziomem morza → dodaję: 8848 + 10 994 = 19 842 m.</li>
+<li><b>Granica Polski</b> (cała 3511 km, morska 440 km): najpierw lądowa 3511 − 440 = 3071 km, potem o ile dłuższa: 3071 − 440 = <b>2631 km</b>. Dwa kroki!</li>
+<li><b>Pani Calment</b> zmarła w 1997 r., przeżywszy 122 lata: urodziła się w 1997 − 122 = 1875 r. W 1939 r. miała 1939 − 1875 = 64 lata.</li>
+<li><b>Nazwiska:</b> Kowalska lub Kowalski: 69 240 + 67 732 = 136 972; Kowalczyk (kobiety i mężczyźni): 49 198 + 47 811 = 97 009; różnica 39 963.</li>
+<li><b>Mecz:</b> dodaj punkty z czterech kwart osobno dla każdej drużyny: Utah 102, Chicago 107.</li>
+</ul>
+<div class="trap"><b>Pamiętaj:</b> przeczytaj pytanie jeszcze raz na końcu. Czy liczysz to, o co pytają (np. „o ile dłuższa”, a nie „jaka długość”)?</div>`,
+mn1:`<h2>Mnożenie przez liczby jednocyfrowe</h2>
+<p>Mnożymy <b>od prawej</b>: najpierw jedności, potem dziesiątki, setki… Gdy wynik ma dwie cyfry, zapisujemy jedności, a dziesiątki <b>przenosimy</b> i dodajemy w następnej kolumnie.</p>
+<div class="ex"><span class="colw"><span>   ³
+  219
+·   4</span><span class="cr">  876</span></span></div>
+<p>jedności: 4 · 9 = 36 → piszę 6, przenoszę 3 · dziesiątki: 4 · 1 = 4, <b>+ 3</b> = 7 · setki: 4 · 2 = 8</p>
+<div class="ex"><span class="colw"><span>  ²¹
+ 1042
+·   7</span><span class="cr"> 7294</span></span>     <span class="colw"><span>  ³²¹
+  4652
+·    5</span><span class="cr"> 23260</span></span></div>
+<p>Zero w liczbie: 7 · 0 = 0, ale trzeba jeszcze dodać przeniesioną liczbę (1042 · 7: dziesiątki 7 · 4 = 28 → 8, przenoszę 2; setki 7 · 0 + 2 = 2).</p>
+<h3><span class="hl-o">W pamięci</span></h3>
+<div class="ex">3 · 24 = 3 · 20 + 3 · 4 = 60 + 12 = 72</div>
+<div class="key"><span class="k">„5 razy większa”</span><span>mnożę przez 5</span><span class="k">„5 razy mniejsza”</span><span>dzielę przez 5</span></div>
+<div class="trap"><b>Pułapki:</b> najpierw pomnóż, <b>potem</b> dodaj przeniesioną liczbę (nie odwrotnie!). Przeniesienie może być większe niż 1 – np. 4 · 9 = 36, przenosisz 3.</div>
+${CW}`,
+mz:`<h2>Mnożenie przez liczby z zerami na końcu</h2>
+<p>Zera na końcu <b>odkładamy na bok</b>, mnożymy liczby bez zer, a na końcu <b>dopisujemy wszystkie zera</b>.</p>
+<div class="ex">7 · 200 = 1400 · 70 · 20 = 1400 · 70 · 200 = 14 000<br>13 · 20 = 260 · 13 · 200 = 2600 · 130 · 20 = 2600</div>
+<div class="ex"><span class="colw"><span>   12
+  524|
+·   7|00</span><span class="cr">  3668|00</span></span>     <span class="colw"><span>   12
+  836|00
+·    4|0</span><span class="cr"> 3344|000</span></span></div>
+<p>524 · 700: podpisuję 7 pod cyfrą jedności, mnożę 524 · 7 = 3668 i dopisuję dwa zera: <b>366 800</b>.</p>
+<div class="trap"><b>Pułapka:</b> licz zera z <b>obu</b> liczb. I uważaj, gdy mnożysz 5 przez liczbę parzystą: 50 · 40 = 2000 – w czynnikach są 2 zera, a w wyniku 3 (bo 5 · 4 = 20)!</div>
+${CW}`,
+mw:`<h2>Mnożenie przez liczby wielocyfrowe</h2>
+<p>173 · 24 = 173 · 20 + 173 · 4. W słupku robimy to tak:</p>
+<div class="ex"><span class="colw"><span>   173
+·   24</span><span class="cr">   692
++ 346 </span><span class="cr">  4152</span></span></div>
+<div class="key"><span class="k">1.</span><span>Mnożę 173 przez <b>4 jedności</b>: 692.</span><span class="k">2.</span><span>Mnożę 173 przez <b>2 dziesiątki</b>: 346 – zapisuję <b>o jedno miejsce w lewo</b> (to 3460).</span><span class="k">3.</span><span>Dodaję wiersze: 692 + 3460 = 4152.</span></div>
+<div class="ex"><span class="colw"><span>   457
+·  123</span><span class="cr">  1371
+  914 
++457  </span><span class="cr"> 56211</span></span>     <span class="colw"><span>  1294
+·   306</span><span class="cr">  7764
++3882  </span><span class="cr">395964</span></span></div>
+<p>1294 · 306: w drugiej liczbie dziesiątek jest 0 – ten wiersz (same zera) pomijamy, ale wiersz setek przesuwamy o <b>dwa</b> miejsca.</p>
+<p>Zera na końcu – jak wcześniej: 640 · 2300 → 64 · 23 = 1472, dopisuję 3 zera: <b>1 472 000</b>.</p>
+<p><b>Potęgi:</b> 24² = 24 · 24 = 576 · 9³ = 9 · 9 · 9 = 729 · 80³ = 512 000.</p>
+<div class="trap"><b>Najczęstszy błąd:</b> drugi wiersz zapisany bez przesunięcia. Szacuj wynik: 173 · 24 to około 170 · 25 ≈ 4000 – jeśli wyjdzie 1000, coś jest źle.</div>
+${CW}`,
+dz:`<h2>Dzielenie pisemne przez liczby jednocyfrowe</h2>
+<p>Dzielimy <b>od lewej</b> – odwrotnie niż przy innych działaniach!</p>
+<div class="ex"><span class="colw"><span>  239
+  958 : 4
+- 8
+  15
+- 12
+   38
+-  36
+    2  ← reszta</span></span></div>
+<div class="key"><span class="k">1.</span><span>9 : 4 = 2, piszę 2 nad 9. 2 · 4 = 8, 9 − 8 = 1.</span><span class="k">2.</span><span>Dopisuję następną cyfrę: 15. 15 : 4 = 3. 3 · 4 = 12, 15 − 12 = 3.</span><span class="k">3.</span><span>Dopisuję: 38. 38 : 4 = 9. 9 · 4 = 36, zostaje <b>2</b> – to reszta.</span></div>
+<p>958 : 4 = <b>239 r 2</b>. <b>Sprawdzenie:</b> 239 · 4 = 956, 956 + 2 = 958 ✓</p>
+<h3><span class="hl-o">Szczególne przypadki</span></h3>
+<ul>
+<li>Pierwsza cyfra mniejsza od dzielnika – bierzemy dwie: 696 : 8 → 69 : 8 = 8 … wynik <b>87</b>.</li>
+<li>Dopisana cyfra mniejsza od dzielnika – w wyniku piszemy <b>0</b>: 7219 : 6 = <b>1203</b> r 1 (1 : 6 = 0!).</li>
+<li>Reszta jest zawsze <b>mniejsza od dzielnika</b>. Jeśli wyszła większa – zmieść jeszcze raz.</li>
+</ul>
+<div class="trap"><b>Najczęstszy błąd:</b> zgubione zero w wyniku (zamiast 1203 wychodzi 123). Zawsze sprawdź mnożeniem!</div>
+${CW}`,
+zad:`<h2>Zadania tekstowe – wszystkie działania</h2>
+<div class="key"><span class="k">razem, łącznie</span><span>dodaję (albo mnożę, gdy dużo takich samych)</span><span class="k">po … zł za sztukę</span><span>mnożę: liczba sztuk · cena</span><span class="k">po równo, w ratach, paczki</span><span>dzielę</span><span class="k">ile najwięcej pełnych paczek</span><span>dzielę i biorę wynik bez reszty</span></div>
+<h3><span class="hl-o">Z podręcznika</span></h3>
+<ul>
+<li><b>Nagrody:</b> 35 długopisów po 13 zł i 15 piórników po 37 zł: 455 + 555 = <b>1010 zł</b>.</li>
+<li><b>Krzesła:</b> rachunek 2422 zł, 3 stoły po 343 zł: na krzesła 2422 − 1029 = 1393, jedno 1393 : 7 = <b>199 zł</b>.</li>
+<li><b>Skrzynki:</b> 12 skrzynek waży 228 kg, w każdej 17 kg śliwek: jedna pełna 228 : 12 = 19 kg, pusta 19 − 17 = <b>2 kg</b>.</li>
+<li><b>Echo:</b> dźwięk wraca po 5 s, 1460 m/s: 1460 · 5 = 7300 m to droga tam i z powrotem → do dna <b>3650 m</b>.</li>
+<li><b>Śruby:</b> 350 śrub = 200 · 25 gr + 150 · 19 gr = 7850 gr = <b>78 zł 50 gr</b>.</li>
+</ul>
+<h3><span class="hl-c">Kolejność działań</span></h3>
+<div class="ex">nawiasy → potęgi → mnożenie i dzielenie (od lewej) → dodawanie i odejmowanie<br>2574 · 5 − 3 · 1682 = 12 870 − 5046 = 7824<br>4896 : 6 · 71 = 816 · 71 = 57 936</div>
+<div class="trap"><b>Pamiętaj:</b> zapisz w zeszycie każde działanie i odpowiedź pełnym zdaniem. Na końcu przeczytaj pytanie jeszcze raz.</div>`,
+szostka:`<h2>Zadania na szóstkę</h2>
+<p>To zadania z „super zagadek” i najtrudniejszych miejsc działu. Każde ma swój <b>sposób</b> – warto go znać.</p>
+<div class="key">
+<span class="k">Liczenie od końca</span><span>Dziadek Ernest: zostały 124 owce, 3 się zgubiły → 127; przed środą 2 razy więcej → 254; przed poniedziałkiem → <b>508</b>. Działania odwrotne: + ↔ −, połowa ↔ · 2.</span>
+<span class="k">Suma i różnica</span><span>Sumo: razem 336 kg, różnica 38 kg → lżejszy (336 − 38) : 2 = <b>149</b>, cięższy 149 + 38 = <b>187</b>.</span>
+<span class="k">Dwie grupy</span><span>657 uczniów, polski 289, matma 278, oba 129 → co najmniej jeden: 289 + 278 − 129 = 438 → żadnego: <b>219</b>. Tych „od obu” liczymy tylko raz!</span>
+<span class="k">Połowa</span><span>Donica 676 dag, z połową ziemi 948 dag → połowa ziemi 272 dag → razem <b>1220 dag</b>.</span>
+<span class="k">Zera w iloczynie</span><span>20 · 30 · 40 · 50 · 60: 5 zer z czynników + 2 · 3 · 4 · 5 · 6 = 720 → jeszcze jedno → <b>6 zer</b>.</span>
+<span class="k">Reszta</span><span>Najmniejsza trzycyfrowa z resztą 6 przy dzieleniu przez 7: 100 = 14 · 7 + 2, więc 104 (reszta 6).</span>
+<span class="k">Największy iloczyn</span><span>Cyfry na trzycyfrową i dwucyfrową: dwie największe cyfry na najwyższe miejsca obu liczb (np. 875 · 96 = 84 000).</span>
+</div>
+<div class="trap"><b>Rada:</b> zapisz, co wiesz, narysuj, sprawdź wynik na końcu (podstaw do treści zadania).</div>`,
+};
+function renderLearn(){
+  const t=TOPICS.find(x=>x.id===S.topic);
+  main.innerHTML=`<div class="learn"><div class="toc">${TOPICS.map(x=>`<button data-id="${x.id}" aria-current="${x.id===S.topic}">${x.name}</button>`).join('')}</div>
+  <article class="sheet"><p class="src">${t.src}</p>${NOTES[t.id]}
+  <div class="row" style="margin-top:20px"><button class="btn" id="tthis">Poćwicz ten temat</button>${TOPICS.indexOf(t)<TOPICS.length-1?'<button class="btn ghost" id="tnext">Następny temat</button>':''}</div></article></div>`;
+  main.querySelectorAll('.toc button').forEach(b=>b.onclick=()=>{S.topic=b.dataset.id;renderLearn()});
+  document.getElementById('tthis').onclick=()=>startTrain([t.id],10,t.name);
+  const nx=document.getElementById('tnext');if(nx)nx.onclick=()=>{S.topic=TOPICS[TOPICS.indexOf(t)+1].id;renderLearn();window.scrollTo({top:0})};
+  columnWidget();
+}
+/* ---------- SŁUPEK DO WPISYWANIA ---------- */
+function colW(it){const L=Math.max(...it.nums.map(len));return it.op==='+'||it.op==='·'?L+1:L}
+function colHTML(it,key,state){
+  const W=colW(it),cells=n=>{const s=String(n).padStart(W,' ');return [...s].map(c=>`<td>${c===' '?'':c}</td>`).join('')};
+  const u=state?state.user:(it.user||[]),cls=state?(state.res[0]?'ok':'no'):'';
+  return `<div class="tx colbox"><table class="colq ${cls}" role="group" aria-label="działanie pisemne">
+    ${state?'':`<tr class="ccar"><td></td>${Array.from({length:W},(_,j)=>`<td><input class="cc" data-k="${key}" data-j="${j}" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc((it.carry||[])[j]||'')}" aria-label="notatka nad kolumną ${j+1}"></td>`).join('')}</tr>`}
+    ${it.nums.map((n,i)=>`<tr><td class="op">${i===it.nums.length-1?it.op:''}</td>${cells(n)}</tr>`).join('')}
+    <tr class="cres"><td></td>${Array.from({length:W},(_,j)=>`<td><input class="cd" data-k="${key}" data-i="${j}" inputmode="numeric" maxlength="1" autocomplete="off" value="${esc(u[j]||'')}" ${state?'disabled':''} aria-label="cyfra wyniku ${j+1}"></td>`).join('')}</tr>
+  </table>${state?(!state.res[0]?`<span class="corr">→ ${fmt(it.ans[0])}</span>`:''):'<span class="chint">← cyfry wyniku wpisuj od prawej</span>'}</div>`;
+}
+function colValue(user,W){const a=Array.from({length:W},(_,j)=>clean((user||[])[j]));let i=0;while(i<W&&a[i]==='')i++;const rest=a.slice(i);if(!rest.length||rest.some(x=>x===''))return null;return rest.join('')}
+function bindCols(root,getItem,onChange,onEnter){
+  root.querySelectorAll('input.cd').forEach(inp=>{
+    inp.oninput=()=>{const v=inp.value.replace(/\D/g,'');inp.value=v.slice(-1);const it=getItem(inp.dataset.k);it.user[+inp.dataset.i]=inp.value;onChange&&onChange();
+      if(inp.value){const prev=root.querySelector(`input.cd[data-k="${inp.dataset.k}"][data-i="${+inp.dataset.i-1}"]`);if(prev)prev.focus()}};
+    inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value){const nx=root.querySelector(`input.cd[data-k="${inp.dataset.k}"][data-i="${+inp.dataset.i+1}"]`);if(nx){e.preventDefault();nx.focus();nx.value='';getItem(inp.dataset.k).user[+nx.dataset.i]='';onChange&&onChange()}}
+      if(e.key==='Enter'&&onEnter){e.preventDefault();onEnter()}};
+    inp.onfocus=()=>inp.select();
+  });
+  root.querySelectorAll('input.cc').forEach(inp=>inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,2);const it=getItem(inp.dataset.k);(it.carry||(it.carry=[]))[+inp.dataset.j]=inp.value});
+}
+
+/* ---------- POMOCNIK W POWTÓRCE ---------- */
+function columnWidget(){
+  const host=document.getElementById('cw');if(!host)return;
+  const DEF={dod:['427','+','235'],odj:['547','−','398'],zera:['8003','−','4457'],mn1:['219','·','4'],mz:['524','·','700'],mw:['173','·','24'],dz:['958',':','4']};
+  const d=DEF[S.topic]||DEF.odj;
+  host.innerHTML=`<div class="ctl"><input class="blank" style="width:7em" inputmode="numeric" value="${d[0]}" aria-label="pierwsza liczba">
+    <select aria-label="działanie">${['+','−','·',':'].map(o=>`<option ${o===d[1]?'selected':''}>${o}</option>`).join('')}</select>
+    <input class="blank" style="width:7em" inputmode="numeric" value="${d[2]}" aria-label="druga liczba">
+    <button class="btn small ghost" type="button">Pokaż krok po kroku</button></div><div class="cwout"><p class="muted">Wpisz swoje liczby, policz w zeszycie, potem kliknij.</p></div>`;
+  const [a,b]=host.querySelectorAll('input'),op=host.querySelector('select'),out=host.querySelector('.cwout');
+  const reset=()=>{out.innerHTML='<p class="muted">Najpierw policz w zeszycie, potem kliknij.</p>'};
+  [a,b].forEach(i=>i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,7);reset()});op.onchange=reset;
+  host.querySelector('button').onclick=()=>{const x=+a.value||0,y=+b.value||0,o=op.value;
+    if(o==='−'&&y>x){out.innerHTML='<p class="muted">Od mniejszej liczby nie odejmiemy większej – zamień liczby miejscami.</p>';return}
+    if(o===':'){if(y<1||y>9){out.innerHTML='<p class="muted">Tu dzielimy przez liczbę jednocyfrową (od 1 do 9).</p>';return}
+      if(x<y){out.innerHTML='<p class="muted">Dzielna jest mniejsza od dzielnika – wynik 0, reszta '+x+'.</p>';return}
+      out.innerHTML=`<div class="steps">${divSteps(x,y)}</div>`;return}
+    if(o==='·'){if(!x||!y){out.innerHTML='<p class="muted">Wpisz dwie liczby większe od zera.</p>';return}
+      const [X,Y]=x>=y?[x,y]:[y,x];
+      if(Y<10){out.innerHTML=`${column([X,Y],'·',X*Y)}<div class="steps">${mulSteps(X,Y)}</div>`;return}
+      const [cx,zx]=strip(X),[cy,zy]=strip(Y);
+      out.innerHTML=(zx+zy?`<p>Zera na końcu odkładam na bok (${zx+zy}), mnożę ${fmt(cx)} · ${fmt(cy)} i dopisuję je na końcu.</p>`:'')+(cy<10?`${column([cx,cy],'·',cx*cy)}<div class="steps">${mulSteps(cx,cy)}</div>`:`${mulCol(cx,cy)}<div class="steps">${mulExplain(cx,cy)}</div>`)+`<p><b>Wynik: ${fmt(X*Y)}</b></p>`;return}
+    const r=o==='+'?x+y:x-y;out.innerHTML=`${column([x,y],o,r)}<div class="steps">${o==='+'?addSteps([x,y]):subSteps(x,y)}</div><p class="muted">Sprawdzenie: ${o==='+'?`${fmt(r)} − ${fmt(y)} = ${fmt(x)}`:`${fmt(r)} + ${fmt(y)} = ${fmt(x)}`}</p>`};
+}
+
+/* ---------- ODPOWIEDZI DO PODRĘCZNIKA ---------- */
+const KEY=[
+ ['Dodawanie pisemne (s. 98–101)',[
+  ['s. 98 ćwiczenie','a) 2198 b) 6879'],
+  ['s. 99 zad. 1','a) 998 b) 678 c) 1899 d) 3059 e) 1240 f) 1415 g) 5660 h) 2683 i) 22 790 j) 1961 k) 12 790 l) 1781'],
+  ['zad. 2','a) 4379 + 37 = 4416 b) 1 026 000 + 649 007 = 1 675 007 c) 6809 + 855 = 7664'],
+  ['zad. 3','Nie – największa suma to 999 + 9999 = 10 998 (pięć cyfr).'],
+  ['s. 100 zad. 4','8848 + 10 994 = 19 842 m'],['zad. 5','9211 + 48 296 = 57 507 km'],
+  ['zad. 6','a) największa suma 922 (np. 872 + 50) b) najmniejsza suma 265 (np. 207 + 58)'],
+  ['zad. 7','kolarze: 147 + 285 + 169 = 601 km; mecz: Utah 102 : 107 Chicago (wygrało Chicago)'],
+  ['zad. 8','3340 + 6443 + 948 = 10 731 miejsc'],
+  ['s. 101 zad. 9','a) 11 097 b) 20 990 (sprytnie: 100 + 1000 + 10 000 − 3; 1000 + 10 000 + 10 000 − 10)'],
+  ['zad. 10','a) 1020 b) 348 c) 815'],['zad. 12','1256, 1257, 1258'],['zad. 13','■ = 9, ▲ = 0, ● = 1 (90 + 10 = 100)']]],
+ ['Odejmowanie pisemne (s. 102–105)',[
+  ['s. 102 ćw. A, B','A: a) 410 b) 1315; B: 458 − 139 = 319 zł'],['s. 104 ćw. C','4 setki, 9 dziesiątek i 10 jedności; 6 setek, 9 dziesiątek i 14 jedności'],
+  ['zad. 1','a) 141 b) 223 c) 264 d) 7167 e) 3798 f) 7871 g) 5551 h) 4758 i) 1388'],
+  ['zad. 2','a) 646 401 − 56 300 = 590 101 b) 4011 − 98 = 3913 c) 21 085 − 20 678 = 407 d) 10 000 − 4872 = 5128'],
+  ['s. 105 zad. 3','a) 47 703 − 46 483 = 1220 b) (69 240 + 67 732) − (49 198 + 47 811) = 136 972 − 97 009 = 39 963'],
+  ['zad. 4','lądowa: 3511 − 440 = 3071 km; o ile dłuższa: 3071 − 440 = 2631 km'],
+  ['zad. 5','a) 1997 − 122 = 1875 b) 1939 − 1875 = 64 lata'],['zad. 6','a) x = 593 b) y = 5151 c) z = 3694 d) w = 5326'],
+  ['s. 106 zad. 7','a) 281 879 118 − 210 813 830 = 71 065 288 zł b) razem 960 329 041 zł'],
+  ['zad. 8','a) A = 901 − 479 − 234 = 188 b) B = 352 + 224 + 157 = 733'],
+  ['zad. 9','a) najmniejsza różnica 39 (103 − 64) b) największa różnica 633 (643 − 10)'],
+  ['super zagadka','a) 278 − 129 = 149 uczniów b) 657 − (289 + 278 − 129) = 657 − 438 = 219 uczniów'],
+  ['s. 107 sprawdź 1–3','1. B – dwie (197 i 2350; dwie liczby trzycyfrowe dają od 200 do 1998) · 2. C – 816 − 397 = 419 · 3. B – cyfra 3 (10 611 − 4275 = 6336)']]],
+ ['Mnożenie przez liczby jednocyfrowe (s. 107–108)',[
+  ['s. 107 ćwiczenie','5 · 327 = 1635'],
+  ['s. 108 zad. 1','a) 876 b) 1548 c) 2970 d) 3730 e) 43 731'],
+  ['zad. 2','a) 653 · 6 = 3918 b) 25 062 · 7 = 175 434'],
+  ['zad. 3','7 · 7 · 7 = 343 koty'],
+  ['zad. 4','Nie, niesłusznie: 5, 15, 45, 135, 405, 1215 gr… – już w 6. tygodniu dostałaby 12 zł 15 gr, a pod koniec 3 miesięcy dziesiątki tysięcy złotych.'],
+  ['s. 109 super zagadka','124 + 3 = 127, 127 · 2 = 254, 254 · 2 = 508 owiec']]],
+ ['Mnożenie przez liczby z zerami (s. 109–110)',[
+  ['s. 109 ćwiczenie','a) 1400, 1400, 14 000 b) 260, 2600, 2600'],
+  ['s. 110 zad. 1','a) 32 100 b) 35 200 c) 20 300 d) 765 000 e) 1 720 000 f) 260 000'],
+  ['zad. 2','2000 · 365 = 730 000 kwiatów'],['zad. 3','3600 · 90 = 324 000 s'],
+  ['super zagadka','6 zer: 2 · 3 · 4 · 5 · 6 = 720 i pięć zer → 72 000 000']]],
+ ['Mnożenie przez liczby wielocyfrowe (s. 110–113)',[
+  ['s. 110 ćwiczenie','3 · 18 = 54, 2 · 47 = 94, 4 · 13 = 52, 5 · 21 = 105, 3 · 24 = 72'],
+  ['s. 112 zad. 1','a) 656 b) 741 c) 11 396 d) 32 618 e) 17 272 f) 112 185 g) 381 359 h) 410 254 i) 2 496 000 j) 2 641 600 k) 13 800 600 l) 248 400 000 m) 576 n) 44 100 o) 729 p) 512 000'],
+  ['zad. 2','a) 213 · 415 = 88 395 b) 309 · 120 = 37 080'],
+  ['zad. 3 b','25 · 60 · 12 = 18 000 mrugnięć (od 8:00 do 20:00 to 12 godzin)'],['zad. 4','341 · 16 = 5456 m'],
+  ['s. 113 zad. 5','a) najmniej: 234 · 10 = 2340 b) najwięcej: 875 · 96 = 84 000'],
+  ['sprawdź 1–4','1. B – dwa (14 652 000 i 1 465 200) · 2. B – 68 (74 · 68 = 5032) oraz C – 41 (36 · 41 = 1476) · 3. C – mniejsza o 2 (122 · 124 = 15 128) · 4. D – 134 · 3 · 4 = 1608']]],
+ ['Dzielenie pisemne (s. 114–117)',[
+  ['s. 114 ćw. A','747 : 3 = 249 (249 · 3 = 747); 896 : 7 = 128'],
+  ['s. 116 ćw. B','a) 84 b) 151 r 4 c) 1402 r 2'],
+  ['zad. 1','a) 59 b) 39 c) 133 d) 118 e) 108 f) 109 r 5 g) 703 r 2 h) 905 r 1 i) 4006'],
+  ['zad. 2','a) 1 012 020 : 4 = 253 005 b) 24 705 : 5 = 4941'],
+  ['s. 117 zad. 3–6','3) 256 : 8 = 32 · 4) 2578 : 6 = 429 r 4 → 429 paczek · 5) 6448 : 8 = 806 zł · 6) 104 (104 : 7 = 14 r 6)']]],
+ ['Zadania tekstowe (s. 117–120)',[
+  ['s. 117 ćwiczenie','np. kask + rolki + piłka = 157 + 239 + 200 = 596 zł; robot: 267 + 177 = 444 zł, poprzednio 444 : 3 = 148 zł'],
+  ['s. 118 zad. 1','wyniki działań: 8 · 134 − 129 = 943, 285 : 3 + 238 = 333, 2513 : 7 = 359, 2³ · 174 − 405 = 987'],
+  ['zad. 2–5','2) 35 · 13 + 15 · 37 = 455 + 555 = 1010 zł · 3) (2422 − 3 · 343) : 7 = 1393 : 7 = 199 zł · 4) 460 + 12 · 95 = 1600 zł · 5) (228 − 12 · 17) : 12 = 24 : 12 = 2 kg'],
+  ['s. 119 zad. 7','a) 175 · 25 gr = 4375 gr = 43 zł 75 gr b) 200 · 25 + 150 · 19 = 7850 gr = 78 zł 50 gr'],
+  ['zad. 8','1460 · 5 = 7300 m (tam i z powrotem), 7300 : 2 = 3650 m'],
+  ['super zagadka','(336 − 38) : 2 = 149 kg i 149 + 38 = 187 kg'],
+  ['sprawdź 1–3','1. P (2268 : 7 = 324), F (5643 : 8 = 705 r 3), F (reszty 1 i 5) · 2. A – 0 (25 842 : 6 = 4307) · 3. B – 13 · 155 = 2015, 2015 : 5 = 403 cm']]],
+ ['Przed klasówką (s. 120)',[
+  ['zad. 1','a) 1483 + 2649 = 4132 → 1 b) 12 153 − 8294 = 3859 → 8'],
+  ['zad. 2','a) 140 r 2 b) 182 r 2 c) 7341 r 4'],
+  ['zad. 3','a) 10 · 11 · 12 · 13 = 17 160 b) 100 · 101 · 102 = 1 030 200'],
+  ['zad. 4','a) 107 858 b) 194 152 c) 6375 d) 6151'],
+  ['zad. 5','a) 12 870 − 5046 = 7824 b) 7921 + 15 · 1807 = 7921 + 27 105 = 35 026 c) 816 · 71 = 57 936'],
+  ['zad. 6','① PRAWDA ② FAŁSZ (1000 − 99 = 901) ③ PRAWDA (99 · 99 = 9801) ④ FAŁSZ (999 : 1 = 999)'],
+  ['zad. 7','a) 18³ = 5832 b) 10 648 − 1331 = 9317'],
+  ['zad. 8–11','8) 1890 + 116 = 2006 · 9) 869 − 325 − 2 · 187 − 94 − 43 = 33 · 10) (125 + 106 + 97) · 15 = 4920 zł · 11) 948 − 676 = 272, 948 + 272 = 1220 dag']]],
+];
+const ZTYPES=[['odj','err'],['zera','err'],['zera','thou'],['spr','z'],['spr','w'],['tekst','border'],['dod','three'],['mn1','err'],['mn1','col0'],['mz','zeros'],['mz','err'],['mw','err'],['mw','tt'],['dz','err'],['dz','zero'],['dz','first'],['zad','echo'],['zad','order'],['zad','crates']];
+function startZeszyt(){const q=shuffle(ZTYPES).slice(0,12).map(g=>make(...g));S.train={q,i:0,ok:0,title:'Pułapki',n0:q.length};prepTrain();go('trainrun')}
+/* ---------- RENDEROWANIE POZYCJI ---------- */
+function itemHTML(it,key,state){
+  // state: undefined (edycja) | {user, res}
+  const pre=it.pre?`<div class="pre">${it.pre}</div>`:'';
+  if(it.t==='col')return colHTML(it,key,state);
+  if(it.t==='choice'){
+    return `<div class="tx">${pre}${it.q}<div class="copts">${it.opts.map((o,i)=>{
+      let c='';if(state){if(o.ok)c='ok';else if(state.user===i)c='no'}else if(it.user===i)c='sel';
+      return `<button class="copt ${c}" data-k="${key}" data-o="${i}" ${state?'disabled':''}><span class="box">${state?(o.ok?'✓':(state.user===i?'✗':'')):(it.user===i?'●':'')}</span>${esc(o.x)}</button>`}).join('')}</div></div>`;
+  }
+  const big=it.ans.some(a=>typeof a==='number'&&a>=10000);
+  let h='',i=0;
+  it.q.split(/(\[\]|\[\?\])/).forEach(p=>{
+    if(p==='[]'){const a=it.ans[i],v=state?(state.user[i]??''):((it.user&&it.user[i])||''),c=state?(state.res[i]?'ok':'no'):'';
+      h+=`<input class="blank ${c}" style="width:${big?'9.5em':'4.4em'}" data-k="${key}" data-i="${i}" inputmode="numeric" autocomplete="off" value="${esc(v)}" ${state?'disabled':''} aria-label="okienko ${i+1}">`;
+      if(state&&!state.res[i])h+=`<small class="corr"> → ${esc(fmt(a))}</small>`;i++}
+    else if(p==='[?]'){const a=it.ans[i],u=state?state.user[i]:(it.user&&it.user[i]);
+      h+=`<span class="sgn" role="group" aria-label="wybierz znak">${['<','>'].map(s=>{let c='';if(state){if(s===a)c='ok';else if(u===s)c='no'}else if(u===s)c='sel';
+        return `<button type="button" class="sg ${c}" data-k="${key}" data-i="${i}" data-s="${s}" aria-pressed="${u===s}" ${state?'disabled':''}>${sgH(s)}</button>`}).join('')}</span>`;i++}
+    else h+=p});
+  return `<div class="tx">${pre}${h}</div>`;
+}
+const clean=v=>String(v??'').replace(/\s/g,'');
+function checkItem(it,user){
+  if(it.t==='col'){const v=colValue(user,colW(it));const ok=v!=null&&parseInt(v,10)===it.ans[0];return {res:[ok],p:ok?1:0,user:user||[]}}
+  if(it.t==='choice'){const ok=user!=null&&it.opts[user].ok;return {res:[ok],p:ok?1:0,user}}
+  const res=it.ans.map((a,i)=>{if(typeof a==='string')return user[i]===a;const s=clean(user[i]);return s!==''&&/^\d+$/.test(s)&&parseInt(s,10)===a});
+  return {res,p:res.filter(Boolean).length,user};
+}
+
+/* ---------- SPRAWDZIAN ---------- */
+function renderTestSetup(){
+  const sc=getScale();
+  main.innerHTML=`<section class="panel"><h2>Sprawdzian próbny</h2>
+  <p>Zadania z całego działu „Działania pisemne” (s. 98–121). Pełna wersja ma na końcu zadanie na szóstkę. W trakcie nie ma podpowiedzi, a po sprawdzeniu zobaczysz każde rozwiązanie krok po kroku.</p>
+  <p class="muted">Długość</p>
+  <div class="row" id="mchoice"><button class="btn small" data-m="short">Krótka (ok. 14 pkt)</button><button class="btn ghost small" data-m="full">Pełna (ok. 25 pkt)</button></div>
+  <p class="muted">Czas</p>
+  <div class="row" id="tchoice">${[[0,'Bez limitu'],[30*60,'30 min'],[45*60,'45 min (jak lekcja)']].map(([s,l],i)=>`<button class="btn ${i?'ghost':''} small" data-s="${s}">${l}</button>`).join('')}</div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="go">Rozpocznij</button></div>
+  <details><summary>Skala ocen (domyślnie jak w poprzedniej kartkówce – zmień, jeśli nauczyciel ma inną)</summary>
+  <table class="scale"><tbody>${[6,5,4,3,2].map(g=>`<tr><td><b>${g}</b></td><td>${GRADES[g]}</td><td>od <input type="number" min="0" max="100" data-g="${g}" value="${sc[g]}"> %</td></tr>`).join('')}
+  <tr><td><b>1</b></td><td>niedostateczny</td><td>poniżej ${sc[2]} %</td></tr></tbody></table>
+  <button class="btn ghost small" id="rs" style="margin-top:8px">Przywróć domyślną skalę</button></details></section>`;
+  let secs=0,mode='short';
+  main.querySelectorAll('#mchoice button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;main.querySelectorAll('#mchoice button').forEach(x=>x.classList.toggle('ghost',x!==b))});
+  main.querySelectorAll('#tchoice button').forEach(b=>b.onclick=()=>{secs=+b.dataset.s;main.querySelectorAll('#tchoice button').forEach(x=>x.classList.toggle('ghost',x!==b))});
+  document.getElementById('go').onclick=()=>startTest(null,secs,mode,null);
+  main.querySelectorAll('.scale input').forEach(inp=>inp.onchange=()=>{const s=getScale();s[inp.dataset.g]=Math.max(0,Math.min(100,+inp.value||0));store('m8-scale',s);renderTestSetup();main.querySelector('details').open=true});
+  document.getElementById('rs').onclick=()=>{store('m8-scale',{...DEF_SCALE});renderTestSetup();main.querySelector('details').open=true};
+}
+let clockId=null;
+function stopClock(){if(clockId){clearInterval(clockId);clockId=null}}
+function startTest(day,secs,mode,topics){
+  const tasks=mode==='day'?[...buildTest('day',PLAN[day].topics),...buildTest('short',shuffle(topics.filter(t=>!PLAN[day].topics.includes(t))).slice(0,3))]:buildTest(mode||'short',topics||null);tasks.forEach(t=>t.items.forEach(it=>it.user=it.t==='choice'?null:[]));
+  S.test={tasks,day,secs,start:Date.now()};go('testrun');
+  stopClock();clockId=setInterval(tick,1000);tick();
+}
+function tick(){const T=S.test;if(!T)return;const el=document.getElementById('clock');const e=(Date.now()-T.start)/1000;
+  if(T.secs){const left=Math.max(0,T.secs-e);if(el){el.textContent=mmss(left);el.classList.toggle('warn',left<=300)}if(left<=0){finishTest(true)}}
+  else if(el)el.textContent=mmss(e)}
+const mmss=s=>{s=Math.round(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function countAnswered(){let a=0,n=0;S.test.tasks.forEach(t=>t.items.forEach(it=>{if(it.t==='choice'){n++;if(it.user!=null)a++}else if(it.t==='col'){n++;if(it.user.some(x=>clean(x)!==''))a++}else it.ans.forEach((_,i)=>{n++;if(clean(it.user[i])!=='')a++})}));return [a,n]}
+function renderTest(){
+  const T=S.test;const total=T.tasks.reduce((s,t)=>s+t.items.reduce((x,it)=>x+maxPts(it),0),0);
+  main.innerHTML=`<div class="topbar"><span class="clock" id="clock">00:00</span><span id="prog"></span><button class="btn small" id="fin">Sprawdź</button></div>
+  ${T.tasks.map((t,ti)=>{const mp=t.items.reduce((x,it)=>x+maxPts(it),0);const L=Math.max(...t.items.map(it=>it.q.length));const wide=t.items.some(it=>it.wide||it.t==='choice')||L>70?'wide':L>26?'two':'';
+    return `<section class="task"><div class="thead"><span class="tnum">${ti+1}</span><span class="tins">${t.ins}</span><span class="tpts">${mp} pkt</span></div>
+    <div class="items ${wide}">${t.items.map((it,ii)=>`<div class="it">${t.items.length>1?`<span class="lt">${'abcdef'[ii]})</span>`:''}${itemHTML(it,ti+'-'+ii)}</div>`).join('')}</div></section>`}).join('')}
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="fin2">Sprawdź sprawdzian</button></div>`;
+  const prog=()=>{const [a,n]=countAnswered();document.getElementById('prog').textContent=`${a} / ${n} okienek`};prog();tick();
+  const itemOf=k=>{const [a,b]=k.split('-').map(Number);return T.tasks[a].items[b]};
+  main.querySelectorAll('input.blank').forEach(inp=>inp.oninput=()=>{inp.value=inp.value.replace(/[^\d\s]/g,'').slice(0,16);itemOf(inp.dataset.k).user[+inp.dataset.i]=inp.value;prog()});
+  bindCols(main,itemOf,prog);
+  main.querySelectorAll('.copt').forEach(b=>b.onclick=()=>{const it=itemOf(b.dataset.k);it.user=+b.dataset.o;
+    b.parentElement.querySelectorAll('.copt').forEach((x,i)=>{x.classList.toggle('sel',i===it.user);x.querySelector('.box').textContent=i===it.user?'●':''});prog()});
+  main.querySelectorAll('.sg').forEach(b=>b.onclick=()=>{const it=itemOf(b.dataset.k);it.user[+b.dataset.i]=b.dataset.s;b.parentElement.querySelectorAll('.sg').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});prog()});
+  const fin=()=>{const [a,n]=countAnswered();if(a<n&&!confirm(`Puste okienka: ${n-a}. Na pewno sprawdzić?`))return;finishTest(false)};
+  document.getElementById('fin').onclick=fin;document.getElementById('fin2').onclick=fin;
+}
+function finishTest(timeout){
+  stopClock();const T=S.test;if(!T)return;let p=0,mx=0;const per=[];const wrong=[];
+  T.tasks.forEach((t,ti)=>{let tp=0,tm=0;t.items.forEach(it=>{const c=checkItem(it,it.user);it.check=c;tp+=c.p;tm+=maxPts(it);addStat(it.topic,c.p===maxPts(it));if(c.p<maxPts(it))wrong.push(it)});p+=tp;mx+=tm;per.push([tp,tm])});
+  const pct=p/mx*100,g=gradeFor(pct),ms=Date.now()-T.start;
+  const rec={d:Date.now(),p,mx,pct,g,ms,day:T.day,timeout,mist:wrong.map(it=>({topic:it.topic,q:it.q.replace(/<br>/g,' · ').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\[\?\]/g,'…'),ans:it.t==='choice'?it.opts.find(o=>o.ok).x:it.ans.join(', '),user:it.t==='choice'?(it.user!=null?it.opts[it.user].x:'—'):it.t==='col'?(it.user.map(clean).join('')||'—'):it.user.map(x=>clean(x)||'—').join(', ')}))};
+  const h=store('m8-history')||[];h.unshift(rec);store('m8-history',h.slice(0,40));
+  if(T.day!=null){const ps=planState();ps[T.day]=g;store('m9-plan',ps)}
+  S.lastResult={T,p,mx,pct,g,ms,per,wrong,timeout};S.test=null;go('result');
+}
+function renderResult(){
+  const {T,p,mx,pct,g,ms,per,wrong,timeout}=S.lastResult;
+  main.innerHTML=`<section class="panel"><div class="result-top">
+    <div class="grade" aria-label="Ocena ${g}"><svg viewBox="0 0 150 150" aria-hidden="true"><path d="M78 14 C 30 10, 10 50, 16 88 C 22 128, 70 142, 108 128 C 142 114, 146 62, 124 34 C 108 14, 80 8, 56 18"/></svg><div class="digit">${g}</div></div>
+    <div><p class="gname">${GRADES[g]}</p><p style="margin:6px 0 0;font-size:1.1rem"><b>${pts(p)}</b> z ${mx} pkt, czyli ${Math.round(pct)}%</p>
+    <p class="muted" style="margin:4px 0 0">${MSG[g]} Czas: ${mmss(ms/1000)}${timeout?' (czas minął)':''}.</p></div></div>
+    <div class="chips">${per.map(([a,b],i)=>`<span class="chip ${a<b?'bad':''}">Zad. ${i+1}: ${a}/${b}</span>`).join('')}</div>
+    <div class="row" style="margin-top:16px">${wrong.length?`<button class="btn" id="fix">Popraw błędy (${wrong.length})</button>`:''}<button class="btn ghost" id="again">Nowy sprawdzian</button><button class="btn ghost" id="toplan">Plan</button></div>
+  </section>
+  <h2 style="font-family:var(--hand);font-size:2rem;color:var(--ink);margin:6px 0 10px">Rozwiązania</h2>
+  ${T.tasks.map((t,ti)=>`<section class="task"><div class="thead"><span class="tnum">${ti+1}</span><span class="tins">${t.ins}</span><span class="tpts">${per[ti][0]}/${per[ti][1]} pkt</span></div>
+    ${t.items.map((it,ii)=>{const full=it.check.p===maxPts(it);return `<div class="it" style="flex-wrap:wrap">${t.items.length>1?`<span class="lt">${'abcdef'[ii]})</span>`:''}${itemHTML(it,'r',it.check)}
+      ${full?'':`<div style="flex-basis:100%;padding-left:1.4em"><div class="steps">${it.why}</div></div>`}</div>`}).join('')}</section>`).join('')}`;
+  const fx=document.getElementById('fix');if(fx)fx.onclick=()=>startFix(wrong);
+  document.getElementById('again').onclick=()=>go('test');
+  document.getElementById('toplan').onclick=()=>go('plan');
+}
+
+/* ---------- TRENING ---------- */
+function renderTrainSetup(){
+  const st=stats();
+  main.innerHTML=`<section class="panel"><h2>Trening</h2><p>10 pytań, po każdej odpowiedzi od razu widzisz, czy dobrze, i jak to policzyć. Błędne pytanie wraca jeszcze raz z innymi liczbami.</p>
+  <div class="row"><button class="btn" id="tw">Moje słabe punkty</button><button class="btn ghost" id="tall">Wszystko po trochu</button></div></section>
+  <div class="tlist">${TOPICS.map(t=>{const s=st[t.id];const a=s&&s.n?s.ok/s.n:null;
+    return `<button class="tbtn" data-t="${t.id}"><b>${t.name}</b><br><small>${a==null?'jeszcze nie ćwiczone':`${Math.round(a*100)}% dobrze (${s.n} odp.)`}</small><div class="acc"><i style="width:${a==null?0:a*100}%"></i></div></button>`}).join('')}</div>`;
+  main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>startTrain([b.dataset.t],10,tname(b.dataset.t)));
+  document.getElementById('tw').onclick=()=>startWeakTrain();
+  document.getElementById('tall').onclick=()=>startTrain(TOPICS.map(t=>t.id),10,'Wszystko po trochu');
+}
+function startWeakTrain(){
+  const w=TOPICS.map(t=>{const a=acc(t.id);return {id:t.id,w:a==null?1.5:1+5*(1-a)}});
+  const tot=w.reduce((s,x)=>s+x.w,0);const q=[];
+  for(let i=0;i<10;i++){let r=Math.random()*tot;const t=w.find(x=>(r-=x.w)<=0)||w[0];q.push(anyFrom(t.id))}
+  S.train={q,i:0,ok:0,title:'Moje słabe punkty',n0:q.length};prepTrain();go('trainrun');
+}
+function startTrain(topics,n,title){
+  const q=[];for(let i=0;i<n;i++)q.push(anyFrom(topics[i%topics.length]));
+  S.train={q:shuffle(q),i:0,ok:0,title,n0:q.length};prepTrain();go('trainrun');
+}
+function startFix(wrong){
+  const q=[];wrong.forEach(it=>{const c={...it};delete c.check;q.push(c)});wrong.forEach(it=>q.push(make(...it.gen)));
+  S.train={q,i:0,ok:0,title:'Poprawa błędów',n0:q.length};prepTrain();go('trainrun');
+}
+function prepTrain(){S.train.q.forEach(it=>{it.user=it.t==='choice'?null:[];it.check=null})}
+function renderTrain(){
+  const Z=S.train;
+  if(Z.i>=Z.q.length){
+    const pct=Math.round(Z.ok/Z.n0*100);
+    main.innerHTML=`<section class="panel"><h2>${Z.title}: koniec</h2><p style="font-size:1.15rem">Dobrze za pierwszym razem: <b>${Z.ok} z ${Z.n0}</b> (${pct}%).</p>
+    <p class="muted">${pct>=90?'Super! Ten temat masz opanowany.':pct>=70?'Dobrze. Jutro powtórz ten temat jeszcze raz.':'Przeczytaj powtórkę tego tematu i spróbuj ponownie.'}</p>
+    <div class="row"><button class="btn" id="more">Jeszcze 10 pytań</button><button class="btn ghost" id="back">Wróć</button></div></section>`;
+    document.getElementById('more').onclick=()=>{const topics=[...new Set(Z.q.map(x=>x.topic))];startTrain(topics,10,Z.title)};
+    document.getElementById('back').onclick=()=>go('plan');return;
+  }
+  const it=Z.q[Z.i],chk=it.check;
+  const hasAns=it.t==='choice'?it.user!=null:it.t==='col'?it.user.some(x=>clean(x)!==''):it.ans.every((_,i)=>clean(it.user[i])!=='');
+  let fb='';if(chk){const full=chk.p===maxPts(it);const cls=full?'ok':chk.p>0?'half':'no';
+    fb=`<div class="fb ${cls}" role="status"><b>${full?'✓ Dobrze!':chk.p>0?'Częściowo dobrze':'✗ Jeszcze nie'}</b>${full?'':'Tak to policzysz:'}<div class="steps">${it.why}</div></div>`}
+  main.innerHTML=`<section class="panel">
+    <div class="progress"><i style="width:${(Z.i+(chk?1:0))/Z.q.length*100}%"></i></div>
+    <div class="row" style="justify-content:space-between;color:var(--muted);font-size:.9rem"><span>${Z.title}: pytanie ${Z.i+1} z ${Z.q.length}</span><span>${tname(it.topic)}</span></div>
+    <div class="qtext">${itemHTML(it,'t',chk||undefined)}</div>${fb}
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="lrn">Powtórka tematu</button><button class="btn" id="nx" ${chk||hasAns?'':'disabled'}>${chk?(Z.i===Z.q.length-1?'Zakończ':'Dalej'):'Sprawdź'}</button></div></section>`;
+  const nx=document.getElementById('nx');
+  main.querySelectorAll('input.blank').forEach((inp,idx)=>{inp.oninput=()=>{inp.value=inp.value.replace(/[^\d\s]/g,'').slice(0,16);it.user[+inp.dataset.i]=inp.value;nx.disabled=!it.ans.every((_,i)=>clean(it.user[i])!=='')};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!nx.disabled)nx.click()}; if(idx===0&&!chk)inp.focus()});
+  if(!chk){bindCols(main,()=>it,()=>{nx.disabled=!it.user.some(x=>clean(x)!=='')},()=>{if(!nx.disabled)nx.click()});if(it.t==='col'){const bx=main.querySelectorAll('input.cd');bx[bx.length-1].focus()}}
+  main.querySelectorAll('.copt').forEach(b=>b.onclick=()=>{it.user=+b.dataset.o;renderTrain()});
+  main.querySelectorAll('.sg').forEach(b=>b.onclick=()=>{it.user[+b.dataset.i]=b.dataset.s;renderTrain()});
+  nx.onclick=()=>{if(!chk){const c=checkItem(it,it.user);it.check=c;const full=c.p===maxPts(it);addStat(it.topic,full);
+      if(full&&!it.retry)Z.ok++;
+      if(!full&&!it.retry){const nv=make(...it.gen);nv.retry=true;nv.user=nv.t==='choice'?null:[];Z.q.splice(Math.min(Z.q.length,Z.i+4),0,nv)}
+      renderTrain();document.getElementById('nx').focus()}
+    else{Z.i++;renderTrain();window.scrollTo({top:0})}};
+  document.getElementById('lrn').onclick=()=>{S.topic=it.topic;go('learn')};
+}
+
+/* ---------- WYNIKI ---------- */
+function renderResults(){
+  const h=store('m8-history')||[];const st=stats();
+  main.innerHTML=`<section class="panel"><h2>Wyniki sprawdzianów</h2>
+  ${h.length?`<div style="overflow-x:auto"><table class="hist"><thead><tr><th>Data</th><th>Ocena</th><th>Punkty</th><th>Czas</th><th>Błędy</th></tr></thead><tbody>
+  ${h.map(r=>`<tr><td>${new Date(r.d).toLocaleDateString('pl-PL',{day:'numeric',month:'short'})}${r.day!=null?`<br><small class="muted">dzień ${r.day+1}</small>`:''}</td><td class="g">${r.g}</td><td>${pts(r.p)}/${r.mx}<br><small class="muted">${Math.round(r.pct)}%</small></td><td>${mmss(r.ms/1000)}</td>
+    <td>${r.mist.length?`<details><summary>${r.mist.length}</summary><ul style="padding-left:1.1em;margin:6px 0">${r.mist.map(m=>`<li><small>${esc(m.q)}<br>podano: <b>${esc(m.user)}</b>, poprawnie: <b>${esc(m.ans)}</b></small></li>`).join('')}</ul></details>`:'0'}</td></tr>`).join('')}</tbody></table></div>`
+  :'<p>Nie ma jeszcze wyników. Zrób pierwszy sprawdzian dnia z planu albo sprawdzian próbny.</p>'}
+  </section>
+  <section class="panel"><h2>Tematy</h2><div class="tlist">${TOPICS.map(t=>{const s=st[t.id];const a=s&&s.n?s.ok/s.n:null;
+    return `<div class="tbtn" style="cursor:default"><b>${t.name}</b><br><small>${a==null?'brak odpowiedzi':`${Math.round(a*100)}% dobrze (${s.n} odp.)`}</small><div class="acc"><i style="width:${a==null?0:a*100}%"></i></div></div>`}).join('')}</div>
+  <details><summary>Wyczyść dane (wyniki, statystyki i plan)</summary><p class="muted">Usunie wszystko zapisane na tym urządzeniu.</p><button class="btn ghost small" id="clr">Wyczyść</button></details></section>`;
+  const c=document.getElementById('clr');if(c)c.onclick=()=>{if(confirm('Usunąć wszystkie wyniki?')){['m8-history','m8-stats','m9-plan'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});renderResults()}};
+}
+
+go('plan');
+</script>
+</body>
+</html>
